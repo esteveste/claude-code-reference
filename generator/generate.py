@@ -82,6 +82,9 @@ def build_variant(root, key, with_claude_md, log):
             raise SystemExit(f'{run}: no main-thread request captured')
         if with_claude_md and not claude_md_loaded(req, repo):
             raise SystemExit(f'{run}: the fixture CLAUDE.md was not loaded (fixture under Claude Code\'s temp dir?)')
+        got = context.shell_key(json.dumps(req))
+        if got != key['shell']:  # the key must describe what Claude Code actually sent, not what we asked for
+            raise SystemExit(f'{run}: asked for shell {key["shell"]}, the request says {got}')
         key['model'] = req.get('model')
         values = context.slot_values(repo, 'HEAD', [prompt])
         tpls[run] = slotify(context.template(req, repo), values)

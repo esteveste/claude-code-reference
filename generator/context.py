@@ -113,8 +113,11 @@ def clean_env(home, auth='oauth', shell=None, extra=None):
         env.update({k: os.environ[k] for k in WIN_KEEP if k in os.environ})
         env.update(USERPROFILE=home, APPDATA=os.path.join(home, 'AppData', 'Roaming'),
                    LOCALAPPDATA=os.path.join(home, 'AppData', 'Local'))
+        # Say it explicitly: with an API key, Claude Code 2.1.332 turns the PowerShell tool on (as the
+        # primary shell) when the variable is unset, so 'bash' would silently be 'powershell-primary'.
         if shell == 'powershell-primary': env['CLAUDE_CODE_USE_POWERSHELL_TOOL'] = '1'
-        elif shell not in (None, 'bash'): raise ValueError(f'no clean Windows setup for shell {shell!r}')
+        elif shell in (None, 'bash'): env['CLAUDE_CODE_USE_POWERSHELL_TOOL'] = '0'
+        else: raise ValueError(f'no clean Windows setup for shell {shell!r}')
     else:
         env['SHELL'] = shell or '/bin/bash'
     if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = DUMMY_OAUTH
