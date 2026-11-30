@@ -19,7 +19,7 @@
    "path_kind": "npm",
    "sha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f"
   },
-  "generator": "esteveste/claude-code-reference@72e9537cb10529fe06aac5b76674f7f77380541e",
+  "generator": "esteveste/claude-code-reference@777e9dae87e61d7161af58258b369c69786d378e",
   "npm": "@anthropic-ai/claude-code@2.1.332",
   "npm_integrity": "sha512-tvSh6bLvEbd97APD31AnojOrRC3AmcRj5R8sF8QIQitu3x2ucOb1kKmTkGDw41kjva+CGJfpkt+wYouk6yv56Q==",
   "os": "Darwin 25.6.0"
