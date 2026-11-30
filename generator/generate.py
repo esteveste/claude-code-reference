@@ -46,7 +46,7 @@ def capture(repo, home, mode, model, prompt, auth, shell):
     if mode == 'print':
         return H.capture(repo, home, model=model, prompt=prompt, auth=auth, shell=sh)[0]
     H.fresh_home(home)
-    context.trusted_home(home, repo)
+    context.trusted_home(home, repo, api_key=context.DUMMY_APIKEY if auth == 'apikey' else None)
     return context.capture_interactive(repo, H.clean_env(home, auth, sh), prompt=prompt, model=model)[0]
 
 

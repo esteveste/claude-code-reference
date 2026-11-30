@@ -141,13 +141,20 @@ def capture_interactive(cwd, env, prompt='Reply ok.', model='haiku', timeout=90,
     return next((q for q in api.requests if q.get('tools')), None), api.requests
 
 
-def trusted_home(home, cwd):
-    """~/.claude.json for a clean HOME in which the TUI starts without onboarding or trust prompts."""
+DUMMY_OAUTH, DUMMY_APIKEY = 'sk-ant-oat01-reference-dummy', 'sk-ant-reference-dummy'
+
+
+def trusted_home(home, cwd, api_key=None):
+    """~/.claude.json for a clean HOME in which the TUI starts without onboarding, trust or API-key
+    prompts. The interactive TUI only uses an ANTHROPIC_API_KEY from the environment once it has been
+    approved (`-p` uses it directly), so the dummy key is pre-approved (Claude Code stores its last 20
+    characters)."""
     os.makedirs(home, exist_ok=True)
-    json.dump({'hasCompletedOnboarding': True, 'theme': 'dark',
-               'projects': {os.path.realpath(cwd): {'hasTrustDialogAccepted': True,
-                                                    'hasCompletedProjectOnboarding': True}}},
-              open(os.path.join(home, '.claude.json'), 'w'))
+    cfg = {'hasCompletedOnboarding': True, 'theme': 'dark',
+           'projects': {os.path.realpath(cwd): {'hasTrustDialogAccepted': True, 'hasCompletedProjectOnboarding': True}}}
+    if api_key:
+        cfg['customApiKeyResponses'] = {'approved': [api_key[-20:]], 'rejected': []}
+    json.dump(cfg, open(os.path.join(home, '.claude.json'), 'w'))
 
 
 def session_mode(req):
@@ -176,10 +183,10 @@ def capture_reference(repo, base, branch, prompt, model, version, shell=None, au
     env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': home, 'TERM': 'dumb', 'SHELL': sh,
            'LANG': 'C.UTF-8', 'DISABLE_AUTOUPDATER': '1'}
     # Claude Code tailors its prompt to the auth mode (subscription vs API key): match the session's.
-    if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = 'sk-ant-oat01-reference-dummy'
-    else: env['ANTHROPIC_API_KEY'] = 'sk-ant-reference-dummy'
+    if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = DUMMY_OAUTH
+    else: env['ANTHROPIC_API_KEY'] = DUMMY_APIKEY
     if mode == 'interactive':
-        trusted_home(home, clone)
+        trusted_home(home, clone, api_key=env.get('ANTHROPIC_API_KEY'))
         req, _ = capture_interactive(clone, env, model=model, timeout=min(timeout, 90))
         return req, clone, (None if req else 'the clean interactive run sent no main-thread request')
     req, _, _ = capture(['-p', prompt, '--model', model], clone, env, timeout)

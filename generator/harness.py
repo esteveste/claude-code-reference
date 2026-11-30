@@ -38,8 +38,8 @@ def make_fixture(path, files=None, branch='main', user=('Fixture User', 'fixture
 def clean_env(home, auth='oauth', shell='/bin/zsh', extra=None):
     env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': home, 'TERM': 'dumb', 'SHELL': shell,
            'LANG': 'C.UTF-8', 'DISABLE_AUTOUPDATER': '1'}
-    if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = 'sk-ant-oat01-reference-dummy'
-    else: env['ANTHROPIC_API_KEY'] = 'sk-ant-reference-dummy'
+    if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = context.DUMMY_OAUTH
+    else: env['ANTHROPIC_API_KEY'] = context.DUMMY_APIKEY
     env.update(extra or {})
     return env
 
