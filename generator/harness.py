@@ -25,23 +25,19 @@ def make_fixture(path, files=None, branch='main', user=('Fixture User', 'fixture
     g = lambda *a: subprocess.run(['git', '-C', path, *a], env=env, capture_output=True, check=True)
     g('init', '-q', '-b', branch)
     g('config', 'user.name', user[0]); g('config', 'user.email', user[1])
+    g('config', 'core.autocrlf', 'false')  # same bytes on Windows as elsewhere
     for i, msg in enumerate(commits):
         for n, body in (files if files is not None else DEFAULT_FILES).items():
             p = os.path.join(path, n); os.makedirs(os.path.dirname(p), exist_ok=True)
-            open(p, 'w').write(body if i == 0 else body + f'\n# rev {i}\n')
+            open(p, 'w', newline='').write(body if i == 0 else body + f'\n# rev {i}\n')
         g('add', '-A'); g('commit', '-q', '-m', msg)
     for n, body in (dirty or {}).items():
-        open(os.path.join(path, n), 'w').write(body)
+        open(os.path.join(path, n), 'w', newline='').write(body)
     return path
 
 
 def clean_env(home, auth='oauth', shell='/bin/zsh', extra=None):
-    env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': home, 'TERM': 'dumb', 'SHELL': shell,
-           'LANG': 'C.UTF-8', 'DISABLE_AUTOUPDATER': '1'}
-    if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = context.DUMMY_OAUTH
-    else: env['ANTHROPIC_API_KEY'] = context.DUMMY_APIKEY
-    env.update(extra or {})
-    return env
+    return context.clean_env(home, auth, shell, extra)
 
 
 def fresh_home(home, claude_json=None):

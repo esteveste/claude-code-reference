@@ -8,6 +8,10 @@ on:
       version:
         description: 'Claude Code version (empty: the latest on npm)'
         required: false
+      dry_run:
+        description: 'Build and upload entries, but do not sign or commit them'
+        type: boolean
+        default: false
   schedule:
     - cron: '17 6 * * *'   # daily: picks up new releases
 permissions: {}
@@ -42,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
         mode: [print, interactive]
         auth: [oauth, apikey]
     runs-on: ${{ matrix.os }}
@@ -50,11 +54,18 @@ jobs:
     timeout-minutes: 60
     env:
       V: ${{ needs.plan.outputs.version }}
+    defaults:
+      run: { shell: bash }   # Git Bash on Windows
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: ConPTY driver for interactive captures (Windows)
+        if: runner.os == 'Windows'
+        run: python -m pip install --quiet pywinpty==2.0.15
       - name: Install zsh (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get install -y -qq zsh > /dev/null
@@ -67,7 +78,7 @@ jobs:
           CCREG_NPM_INTEGRITY: ${{ needs.plan.outputs.integrity }}
           CCREG_GENERATOR: ${{ github.repository }}@${{ github.sha }}
         run: |
-          python3 generator/generate.py matrix --out out --version "$V" \
+          python generator/generate.py matrix --out out --version "$V" \
             --modes "${{ matrix.mode }}" --auths "${{ matrix.auth }}" --no-index
       - uses: actions/upload-artifact@v4
         if: always()
@@ -77,6 +88,7 @@ jobs:
 
   publish:
     needs: [plan, generate]
+    if: ${{ !inputs.dry_run }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -93,7 +105,8 @@ jobs:
           mkdir -p "entries/$V"
           cp artifacts/"$V"/*.json "entries/$V/"
           n=$(ls "entries/$V"/*.json | grep -vc index.json)
-          echo "$n entries"; [ "$n" -eq 48 ] || { echo "expected 48 entries"; exit 1; }
+          # macOS and Linux: bash/zsh; Windows: Git Bash / PowerShell as primary. x 2 auths x 3 models x 2 modes
+          echo "$n entries"; [ "$n" -eq 72 ] || { echo "expected 72 entries"; exit 1; }
           python3 generator/generate.py index "entries/$V"
       - name: Sign (artifact attestation)
         uses: actions/attest-build-provenance@v2

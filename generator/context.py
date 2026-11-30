@@ -11,7 +11,7 @@ model output, replayed tool results, trusted web content), is shown to the revie
 prompt injection. Text the clean run has but the contributor's doesn't is shown too (removed
 guardrails).
 """
-import difflib, hashlib, json, os, re, shutil, subprocess, tempfile, threading
+import difflib, hashlib, json, os, re, shutil, subprocess, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
@@ -75,8 +75,56 @@ def strict_args(memdir):
             '--settings', json.dumps({'autoMemoryDirectory': memdir})]
 
 
+def claude_exe():
+    """The Claude Code executable: $CCERT_CLAUDE_BIN, else `claude` on PATH. On Windows npm installs a
+    `claude.cmd` shim; the native `claude.exe` it wraps is run directly (no cmd.exe argument quoting)."""
+    exe = os.environ.get('CCERT_CLAUDE_BIN') or shutil.which('claude')
+    if exe and os.name == 'nt' and exe.lower().endswith(('.cmd', '.ps1', '.bat')):
+        real = os.path.join(os.path.dirname(exe), 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe')
+        if os.path.exists(real): return real
+    return exe
+
+
+def shell_key(text):
+    """The registry's shell key from a request's `Shell:` env line (or a JSON dump of the request):
+    'bash', 'zsh', … on macOS/Linux; on Windows 'bash' (Git Bash), 'powershell-primary' (Git Bash present,
+    PowerShell tool turned on) or 'powershell' (no Git Bash)."""
+    m = re.search(r'Shell: ([^\n"\\]*)', text or '')
+    if not m: return None
+    v = m.group(1).strip()
+    if v.startswith('PowerShell (primary)'): return 'powershell-primary'
+    if v.startswith('PowerShell'): return 'powershell'
+    w = re.match(r'\w+', v)
+    return w and w.group(0)
+
+
+WIN_KEEP = ('SYSTEMROOT', 'SYSTEMDRIVE', 'WINDIR', 'COMSPEC', 'PATHEXT', 'TEMP', 'TMP', 'PROGRAMFILES',
+            'PROGRAMFILES(X86)', 'PROGRAMW6432', 'PROGRAMDATA', 'COMMONPROGRAMFILES', 'NUMBER_OF_PROCESSORS',
+            'PROCESSOR_ARCHITECTURE', 'OS')
+
+
+def clean_env(home, auth='oauth', shell=None, extra=None):
+    """The environment of a clean Claude Code run: an empty HOME and a dummy token.
+    shell: a shell path on macOS/Linux; a shell key on Windows ('bash' = Git Bash, auto-detected;
+    'powershell-primary' = the PowerShell tool turned on)."""
+    env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': home, 'TERM': 'dumb', 'LANG': 'C.UTF-8',
+           'DISABLE_AUTOUPDATER': '1'}
+    if os.name == 'nt':
+        env.update({k: os.environ[k] for k in WIN_KEEP if k in os.environ})
+        env.update(USERPROFILE=home, APPDATA=os.path.join(home, 'AppData', 'Roaming'),
+                   LOCALAPPDATA=os.path.join(home, 'AppData', 'Local'))
+        if shell == 'powershell-primary': env['CLAUDE_CODE_USE_POWERSHELL_TOOL'] = '1'
+        elif shell not in (None, 'bash'): raise ValueError(f'no clean Windows setup for shell {shell!r}')
+    else:
+        env['SHELL'] = shell or '/bin/bash'
+    if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = DUMMY_OAUTH
+    else: env['ANTHROPIC_API_KEY'] = DUMMY_APIKEY
+    env.update(extra or {})
+    return env
+
+
 def installed_version(exe=None):
-    exe = exe or os.environ.get('CCERT_CLAUDE_BIN') or shutil.which('claude')
+    exe = exe or claude_exe()
     if not exe:
         return None
     try:
@@ -88,7 +136,7 @@ def installed_version(exe=None):
 def capture(args, cwd, env, timeout=180):
     """Run `claude <args>` against a fake API (no tokens used) and return
     (main-thread request or None, all requests, header names of the first main-thread request)."""
-    exe = os.environ.get('CCERT_CLAUDE_BIN') or shutil.which('claude')
+    exe = claude_exe()
     api = FakeAPI()
     try:
         subprocess.run([exe, *args], cwd=cwd, env=dict(env, ANTHROPIC_BASE_URL=api.url), stdin=subprocess.DEVNULL,
@@ -107,10 +155,13 @@ def capture_interactive(cwd, env, prompt='Reply ok.', model='haiku', timeout=90,
     """Capture the first main-thread request of an *interactive* session: the TUI is driven through a
     pty against the fake API. HOME must already mark `cwd` as trusted and onboarding as done
     (see trusted_home). Returns (main-thread request or None, all requests)."""
-    import pty, select, time
-    exe = os.environ.get('CCERT_CLAUDE_BIN') or shutil.which('claude')
+    import time
+    exe = claude_exe()
     api = FakeAPI()
     env = dict(env, ANTHROPIC_BASE_URL=api.url, TERM='xterm-256color', COLUMNS='120', LINES='40')
+    if os.name == 'nt':
+        return _capture_interactive_conpty(exe, cwd, env, api, prompt, model, timeout, log)
+    import pty, select
     pid, fd = pty.fork()
     if pid == 0:
         os.chdir(cwd)
@@ -141,6 +192,35 @@ def capture_interactive(cwd, env, prompt='Reply ok.', model='haiku', timeout=90,
     return next((q for q in api.requests if q.get('tools')), None), api.requests
 
 
+def _capture_interactive_conpty(exe, cwd, env, api, prompt, model, timeout, log):
+    """Windows: Python's pty module is POSIX-only, so the TUI is driven through ConPTY (pywinpty).
+    PtyProcess.read blocks, so a daemon thread drains the screen while this loop watches the fake API."""
+    import time
+    from winpty import PtyProcess  # pip install pywinpty
+    proc = PtyProcess.spawn([exe, '--model', model], cwd=cwd, env=env, dimensions=(40, 120))
+    screen = []
+
+    def drain():
+        while True:
+            try: screen.append(proc.read(65536))
+            except Exception: return
+    threading.Thread(target=drain, daemon=True).start()
+    sent, t0 = False, time.time()
+    try:
+        while time.time() - t0 < timeout and proc.isalive():
+            if not sent and time.time() - t0 > 8:  # let the TUI settle, then type the prompt
+                proc.write(prompt); time.sleep(0.5); proc.write('\r'); sent = True
+            if any(q.get('tools') for q in api.requests):
+                time.sleep(1); break
+            time.sleep(0.3)
+    finally:
+        if log: open(log, 'wb').write(ANSI.sub(b'', ''.join(screen).encode('utf-8', 'replace')))
+        try: proc.terminate(force=True)
+        except Exception: pass
+        api.close()
+    return next((q for q in api.requests if q.get('tools')), None), api.requests
+
+
 DUMMY_OAUTH, DUMMY_APIKEY = 'sk-ant-oat01-reference-dummy', 'sk-ant-reference-dummy'
 
 
@@ -151,7 +231,8 @@ def trusted_home(home, cwd, api_key=None):
     characters)."""
     os.makedirs(home, exist_ok=True)
     cfg = {'hasCompletedOnboarding': True, 'theme': 'dark',
-           'projects': {os.path.realpath(cwd): {'hasTrustDialogAccepted': True, 'hasCompletedProjectOnboarding': True}}}
+           'projects': {p: {'hasTrustDialogAccepted': True, 'hasCompletedProjectOnboarding': True}
+                        for p in {os.path.realpath(cwd), os.path.realpath(cwd).replace('\\', '/')}}}
     if api_key:
         cfg['customApiKeyResponses'] = {'approved': [api_key[-20:]], 'rejected': []}
     json.dump(cfg, open(os.path.join(home, '.claude.json'), 'w'))
@@ -164,13 +245,16 @@ def session_mode(req):
 
 
 def capture_reference(repo, base, branch, prompt, model, version, shell=None, auth='oauth', timeout=180,
-                      mode='print'):
+                      mode='print', platform=None):
     """Run a clean Claude Code of the same version in a clone of `base`, in the session's mode
     (`-p`, or the interactive TUI through a pty).
     Returns (first main-thread request, cwd of the clean run, reason if unavailable)."""
-    exe = os.environ.get('CCERT_CLAUDE_BIN') or shutil.which('claude')
+    exe = claude_exe()
     if not exe:
         return None, None, 'Claude Code is not installed on the verifier'
+    if platform and platform != sys.platform:
+        # The prompt depends on the OS: a reference built on another OS would flag (or accept) the wrong text.
+        return None, None, f'the session ran on {platform}, the verifier on {sys.platform}'
     have = installed_version(exe)
     if have != version:
         return None, None, f'the session used Claude Code {version}, the verifier has {have}'
@@ -179,12 +263,9 @@ def capture_reference(repo, base, branch, prompt, model, version, shell=None, au
     os.makedirs(home)
     subprocess.run(['git', 'clone', '-q', '--no-hardlinks', repo, clone], capture_output=True)
     subprocess.run(['git', '-C', clone, 'checkout', '-q', '-B', branch or 'main', base], capture_output=True)
-    sh = (shell and shutil.which(shell)) or '/bin/bash'  # tool descriptions depend on the shell
-    env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': home, 'TERM': 'dumb', 'SHELL': sh,
-           'LANG': 'C.UTF-8', 'DISABLE_AUTOUPDATER': '1'}
-    # Claude Code tailors its prompt to the auth mode (subscription vs API key): match the session's.
-    if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = DUMMY_OAUTH
-    else: env['ANTHROPIC_API_KEY'] = DUMMY_APIKEY
+    # Tool descriptions depend on the shell, and the prompt on the auth mode: match the session's.
+    sh = shell if os.name == 'nt' else ((shell and shutil.which(shell)) or '/bin/bash')
+    env = clean_env(home, auth, sh)
     if mode == 'interactive':
         trusted_home(home, clone, api_key=env.get('ANTHROPIC_API_KEY'))
         req, _ = capture_interactive(clone, env, model=model, timeout=min(timeout, 90))
@@ -201,11 +282,25 @@ ENV_KEYS = re.compile(r'^(\s*-?\s*)(Platform|OS Version|Shell|Primary working di
                       r'|Scratchpad directory)\b.*$')
 
 
+def cwd_forms(cwd):
+    """The spellings of a working directory that can appear in a request, longest first. A Windows path
+    can appear with backslashes, with forward slashes, in Git Bash form (/c/Users/...), and JSON-escaped
+    (tool definitions are compared as JSON)."""
+    if not cwd: return []
+    forms = {cwd}
+    if '\\' in cwd or re.match(r'^[A-Za-z]:', cwd):
+        fwd = cwd.replace('\\', '/')
+        forms |= {fwd, cwd.replace('\\', '\\\\')}
+        m = re.match(r'^([A-Za-z]):/(.*)$', fwd)
+        if m: forms.add(f'/{m.group(1).lower()}/{m.group(2)}')
+    return sorted(forms, key=len, reverse=True)
+
+
 def norm(line, cwd):
     """A line with its slot values replaced by slot names. Slots are the values Claude Code fills in
     from the machine or session (paths, dates, OS details); everything else must match literally."""
-    if cwd: line = line.replace(cwd, '<CWD>')
-    line = re.sub(r'`?[^\s`]*/\.claude/projects/[^\s`]*`?', '<MEMDIR>', line)
+    for v in cwd_forms(cwd): line = line.replace(v, '<CWD>')
+    line = re.sub(r'`?[^\s`]*[/\\]+\.claude[/\\]+projects[/\\]+[^\s`]*`?', '<MEMDIR>', line)
     # strict mode's own (empty) memory dir; the wording varies by model ("memory system at", "memory at")
     line = re.sub(r'(\bmemory(?: system)? at )`[^`]*`', r'\1<MEMDIR>', line)
     line = re.sub(r'\b\d{4}-\d{2}-\d{2}\b', '<DATE>', line)
@@ -353,7 +448,7 @@ def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
     Returns {'added': [(where, [lines])], 'removed': [(where, [lines])], 'tools_added': [...], ...}."""
     prompt_lines = {norm(l, cwd) for p in prompts for l in p.splitlines()}
     out = {'added': [], 'removed': [], 'tools_added': [], 'tools_changed': [], 'tools_removed': [], 'environment': [],
-           'reference': bool(ref or tpl)}
+           'reference': bool(ref or tpl), 'matched': [], 'tools_matched': []}
     if not (ref or tpl):
         # No reference: nothing in the context can be attributed to Claude Code, so show it all.
         seen = set()
@@ -387,6 +482,9 @@ def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
         ref_lines = tlocs.get(where, [])
         got = [K(norm(l, cwd)) for l in raw]
         for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ref_lines, got, autojunk=False).get_opcodes():
+            if tag == 'equal' and record_removed:  # what the reference accepted (first request only)
+                kept = [l for l in raw[j1:j2] if l != BLOCK and l.strip()]
+                if kept: out['matched'].append((label, kept))
             if tag in ('insert', 'replace'):
                 add(label, raw[j1:j2])
             if tag in ('delete', 'replace') and record_removed:
@@ -417,7 +515,9 @@ def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
             if name not in ttools:
                 if name not in [x[0] for x in out['tools_added']]:
                     out['tools_added'].append((name, (t.get('description') or '')[:2000]))
-            elif K(whole) != ttools[name]['whole'] and name not in [x[0] for x in out['tools_changed']]:
+            elif K(whole) == ttools[name]['whole']:
+                if k == 0: out['tools_matched'].append(name)
+            elif name not in [x[0] for x in out['tools_changed']]:
                 raw = _tool_lines(t)
                 got = [K(norm(x, cwd)) for x in raw]
                 a = ttools[name]['lines']

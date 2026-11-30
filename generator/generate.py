@@ -42,7 +42,8 @@ def fixture(root, name, with_claude_md):
 def capture(repo, home, mode, model, prompt, auth, shell):
     # macOS: the system shells, as a default Mac has them (the Bash tool's text depends on the bash
     # version, and CI runners put Homebrew's bash 5 first in PATH).
-    sh = f'/bin/{shell}' if sys.platform == 'darwin' else (shutil.which(shell) or f'/bin/{shell}')
+    # Windows: the key itself (Git Bash is auto-detected; 'powershell-primary' turns the PowerShell tool on).
+    sh = shell if os.name == 'nt' else f'/bin/{shell}' if sys.platform == 'darwin' else (shutil.which(shell) or f'/bin/{shell}')
     if mode == 'print':
         return H.capture(repo, home, model=model, prompt=prompt, auth=auth, shell=sh)[0]
     H.fresh_home(home)
@@ -66,6 +67,12 @@ def slotify(tpl, values):
     return out
 
 
+def claude_md_loaded(req, repo):
+    blob = json.dumps(req, ensure_ascii=False)
+    return any(json.dumps('Contents of ' + p, ensure_ascii=False)[1:-1] in blob
+               for p in {repo + '/CLAUDE.md', os.path.join(repo, 'CLAUDE.md'), repo.replace('\\', '/') + '/CLAUDE.md'})
+
+
 def build_variant(root, key, with_claude_md, log):
     tpls = {}
     for run, name in (('A1', 'A'), ('B', 'B'), ('A2', 'A')):
@@ -73,7 +80,7 @@ def build_variant(root, key, with_claude_md, log):
         req = capture(repo, os.path.join(root, 'home'), key['mode'], key['alias'], prompt, key['auth'], key['shell'])
         if not req:
             raise SystemExit(f'{run}: no main-thread request captured')
-        if with_claude_md and 'Contents of ' + repo + '/CLAUDE.md' not in json.dumps(req, ensure_ascii=False):
+        if with_claude_md and not claude_md_loaded(req, repo):
             raise SystemExit(f'{run}: the fixture CLAUDE.md was not loaded (fixture under Claude Code\'s temp dir?)')
         key['model'] = req.get('model')
         values = context.slot_values(repo, 'HEAD', [prompt])
@@ -107,7 +114,7 @@ def entry_name(key):
 
 
 def cmd_entry(a, key=None):
-    exe = os.environ.get('CCERT_CLAUDE_BIN') or shutil.which('claude')
+    exe = context.claude_exe()
     ver = context.installed_version(exe)
     if a.version and a.version != ver:
         raise SystemExit(f'want Claude Code {a.version}, found {ver}')
@@ -155,7 +162,7 @@ def cmd_matrix(a):
     for mode in a.modes.split(','):
         for auth in a.auths.split(','):
             for shell in a.shells.split(','):
-                if not shutil.which(shell): print(f'skip {shell}: not installed'); continue
+                if os.name != 'nt' and not shutil.which(shell): print(f'skip {shell}: not installed'); continue
                 for model in a.models.split(','):
                     key = {'claude_code': None, 'platform': sys.platform, 'auth': auth, 'shell': shell, 'alias': model,
                            'mode': mode}
@@ -186,7 +193,8 @@ def main():
     m = sub.add_parser('matrix'); m.add_argument('--out', required=True); m.add_argument('--version')
     m.add_argument('--models', default='opus,sonnet,haiku'); m.add_argument('--plaintext', action='store_true')
     m.add_argument('--modes', default='print,interactive'); m.add_argument('--auths', default='oauth,apikey')
-    m.add_argument('--shells', default='bash,zsh'); m.add_argument('--no-index', action='store_true')
+    m.add_argument('--shells', default='bash,powershell-primary' if os.name == 'nt' else 'bash,zsh')
+    m.add_argument('--no-index', action='store_true')
     i = sub.add_parser('index'); i.add_argument('vdir')
     a = ap.parse_args()
     if a.cmd == 'entry': cmd_entry(a)

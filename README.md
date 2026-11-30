@@ -20,11 +20,11 @@ It's part of an experiment in certifying agent-written code. Details are in the 
 - `generate.py` runs the exact npm release with an **empty HOME, a dummy token and a local fake API**. No account and no tokens are involved, and nothing reaches Anthropic.
 - For every key it captures two fixture repos that differ in every repo input. After slot substitution both must give the same template, otherwise the build fails: something unmodelled changed the request.
 - It also repeats one capture, which must give byte-identical output.
-- Interactive sessions are captured by driving the TUI through a pty.
+- Interactive sessions are captured by driving the TUI through a pty (ConPTY via `pywinpty` on Windows).
 
 The workflow `.github/workflows/generate.yml`:
 1. runs daily (or by hand for a given version);
-2. builds 48 entries per version: Linux and macOS × interactive and `-p` × OAuth and API key × bash and zsh × opus, sonnet and haiku;
+2. builds 72 entries per version: interactive and `-p` × OAuth and API key × opus, sonnet and haiku, for Linux and macOS (bash, zsh) and Windows (Git Bash; PowerShell as the primary shell). The CPU architecture doesn't change the request (darwin-x64 and darwin-arm64 give identical entries);
 3. writes `index.json` with each entry's SHA-256;
 4. signs every file with a **GitHub artifact attestation** (Sigstore, `actions/attest-build-provenance`).
 
@@ -41,3 +41,4 @@ python3 generator/generate.py entry --out /tmp/regen --auth oauth --shell zsh --
 - **Account feature flags:** text that depends on a user's account or plan isn't in the entries yet. A verifier shows it for review. The plan is a per-flag catalogue built the same offline way.
 - **Other CLAUDE.md files:** only a root `CLAUDE.md` is modelled; `.claude/CLAUDE.md`, nested and parent-directory files are not.
 - **Shell versions on macOS:** entries use the system `/bin/bash` (3.2) and `/bin/zsh`. Homebrew bash changes the Bash tool's description.
+- **Windows without Git Bash** (`Shell: PowerShell`, the PowerShell tool only): no entries, since the runners always have Git for Windows. Such sessions get no reference, so everything is shown.
