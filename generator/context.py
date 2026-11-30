@@ -122,6 +122,11 @@ def clean_env(home, auth='oauth', shell=None, extra=None):
         env['SHELL'] = shell or '/bin/bash'
     if auth == 'oauth': env['CLAUDE_CODE_OAUTH_TOKEN'] = DUMMY_OAUTH
     else: env['ANTHROPIC_API_KEY'] = DUMMY_APIKEY
+    # Offline: every HTTP(S) request except the fake API (localhost) goes to a closed port. Otherwise
+    # Claude Code fetches live feature flags (it does with an API key), and the reference would depend
+    # on the flags of the moment and on whether they arrived before the first request.
+    env.update({k: OFFLINE_PROXY for k in ('HTTPS_PROXY', 'HTTP_PROXY', 'https_proxy', 'http_proxy')})
+    env.update(NO_PROXY='127.0.0.1,localhost', no_proxy='127.0.0.1,localhost')
     env.update(extra or {})
     return env
 
@@ -154,10 +159,37 @@ def capture(args, cwd, env, timeout=180):
 ANSI = re.compile(rb'\x1b\[[0-9;?<>=]*[A-Za-z~]|\x1b\][^\x07]*\x07|\x1b[()][A-Z0-9]')
 
 
+READY = '\u276f'  # "❯": the TUI's input prompt; it appears once the input box is up
+
+
+def _drive(read, write, alive, api, prompt, timeout):
+    """Drive the TUI by what it shows, not by fixed sleeps: wait for the input prompt, type the
+    prompt, wait until it is echoed, press Enter, and stop as soon as the main-thread request arrives.
+    Every step has a fallback deadline, so a changed UI makes a capture slower, never wrong (the
+    request is what is recorded, not the screen). Returns the raw screen bytes."""
+    import time
+    squash = lambda x: re.sub(r'\s+', '', x)
+    screen, state, t0, t_state = b'', 'boot', time.time(), time.time()
+    while time.time() - t0 < timeout and alive():
+        screen += read()
+        text = ANSI.sub(b'', screen).decode('utf-8', 'replace')
+        now = time.time()
+        if any(q.get('tools') for q in api.requests):
+            break
+        if state == 'boot' and (READY in text or now - t0 > 15):
+            time.sleep(0.3); write(prompt); state, t_state = 'typed', now
+        elif state == 'typed' and (squash(prompt) in squash(text.rsplit(READY, 1)[-1]) or now - t_state > 5):
+            write('\r'); state, t_state = 'sent', now
+        elif state == 'sent' and now - t_state > 10:  # Enter got lost: try once more
+            write('\r'); state, t_state = 'resent', now
+        time.sleep(0.05)
+    return screen
+
+
 def capture_interactive(cwd, env, prompt='Reply ok.', model='haiku', timeout=90, log=None):
     """Capture the first main-thread request of an *interactive* session: the TUI is driven through a
-    pty against the fake API. HOME must already mark `cwd` as trusted and onboarding as done
-    (see trusted_home). Returns (main-thread request or None, all requests)."""
+    pty (ConPTY on Windows) against the fake API. HOME must already mark `cwd` as trusted and
+    onboarding as done (see trusted_home). Returns (main-thread request or None, all requests)."""
     import time
     exe = claude_exe()
     api = FakeAPI()
@@ -169,16 +201,18 @@ def capture_interactive(cwd, env, prompt='Reply ok.', model='haiku', timeout=90,
     if pid == 0:
         os.chdir(cwd)
         os.execve(exe, [exe, '--model', model], env)
-    screen, sent, t0 = b'', False, time.time()
+
+    def read():
+        out = b''
+        while select.select([fd], [], [], 0)[0]:
+            try: chunk = os.read(fd, 65536)
+            except OSError: break
+            if not chunk: break
+            out += chunk
+        return out
+    screen = b''
     try:
-        while time.time() - t0 < timeout:
-            if select.select([fd], [], [], 0.5)[0]:
-                try: screen += os.read(fd, 65536)
-                except OSError: break
-            if not sent and time.time() - t0 > 6:  # let the TUI settle, then type the prompt
-                os.write(fd, prompt.encode()); time.sleep(0.5); os.write(fd, b'\r'); sent = True
-            if any(q.get('tools') for q in api.requests):
-                time.sleep(1); break
+        screen = _drive(read, lambda x: os.write(fd, x.encode()), lambda: True, api, prompt, timeout)
     finally:
         if log: open(log, 'wb').write(ANSI.sub(b'', screen))
         for sig in (15, 9):  # the child leads its own session (pty.fork): stop the whole group
@@ -197,33 +231,34 @@ def capture_interactive(cwd, env, prompt='Reply ok.', model='haiku', timeout=90,
 
 def _capture_interactive_conpty(exe, cwd, env, api, prompt, model, timeout, log):
     """Windows: Python's pty module is POSIX-only, so the TUI is driven through ConPTY (pywinpty).
-    PtyProcess.read blocks, so a daemon thread drains the screen while this loop watches the fake API."""
-    import time
+    PtyProcess.read blocks, so a daemon thread drains the screen into a buffer."""
     from winpty import PtyProcess  # pip install pywinpty
     proc = PtyProcess.spawn([exe, '--model', model], cwd=cwd, env=env, dimensions=(40, 120))
-    screen = []
+    buf, lock = [], threading.Lock()
 
     def drain():
         while True:
-            try: screen.append(proc.read(65536))
+            try: chunk = proc.read(65536)
             except Exception: return
+            with lock: buf.append(chunk)
     threading.Thread(target=drain, daemon=True).start()
-    sent, t0 = False, time.time()
+
+    def read():
+        with lock:
+            out = ''.join(buf); buf.clear()
+        return out.encode('utf-8', 'replace')
+    screen = b''
     try:
-        while time.time() - t0 < timeout and proc.isalive():
-            if not sent and time.time() - t0 > 8:  # let the TUI settle, then type the prompt
-                proc.write(prompt); time.sleep(0.5); proc.write('\r'); sent = True
-            if any(q.get('tools') for q in api.requests):
-                time.sleep(1); break
-            time.sleep(0.3)
+        screen = _drive(read, proc.write, proc.isalive, api, prompt, timeout)
     finally:
-        if log: open(log, 'wb').write(ANSI.sub(b'', ''.join(screen).encode('utf-8', 'replace')))
+        if log: open(log, 'wb').write(ANSI.sub(b'', screen))
         try: proc.terminate(force=True)
         except Exception: pass
         api.close()
     return next((q for q in api.requests if q.get('tools')), None), api.requests
 
 
+OFFLINE_PROXY = 'http://127.0.0.1:9'  # the discard port: nothing listens there
 DUMMY_OAUTH, DUMMY_APIKEY = 'sk-ant-oat01-reference-dummy', 'sk-ant-reference-dummy'
 
 

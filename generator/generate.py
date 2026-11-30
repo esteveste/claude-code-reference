@@ -160,21 +160,32 @@ def write_json(path, obj):
         json.dump(obj, f, sort_keys=True, indent=1, ensure_ascii=False); f.write('\n')
 
 
+def _entry_job(a, key):
+    """One matrix key, in its own process (own temp dirs, HOME and fake API port)."""
+    try:
+        cmd_entry(a, key); return entry_name(key), None
+    except (SystemExit, Exception) as e:  # record it and go on, so one run shows every failure
+        import traceback; traceback.print_exc()
+        return entry_name(key), str(e) or type(e).__name__
+
+
 def cmd_matrix(a):
-    failed = []
+    from concurrent.futures import ProcessPoolExecutor
+    ver = context.installed_version()
+    keys = []
     for mode in a.modes.split(','):
         for auth in a.auths.split(','):
             for shell in a.shells.split(','):
                 if os.name != 'nt' and not shutil.which(shell): print(f'skip {shell}: not installed'); continue
                 for model in a.models.split(','):
-                    key = {'claude_code': None, 'platform': sys.platform, 'auth': auth, 'shell': shell, 'alias': model,
-                           'mode': mode}
-                    key['claude_code'] = context.installed_version()
-                    try: cmd_entry(a, key)
-                    except (SystemExit, Exception) as e:  # record it and go on, so one run shows every failure
-                        import traceback; traceback.print_exc()
-                        failed.append((entry_name(key), str(e))); print('FAILED', entry_name(key), e, flush=True)
-    if not a.no_index: write_index(os.path.join(a.out, context.installed_version()))
+                    keys.append({'claude_code': ver, 'platform': sys.platform, 'auth': auth, 'shell': shell,
+                                 'alias': model, 'mode': mode})
+    # Keys are independent, so they run in parallel; the result doesn't depend on the order.
+    with ProcessPoolExecutor(max_workers=max(1, a.jobs)) as ex:
+        results = list(ex.map(_entry_job, [a] * len(keys), keys))
+    failed = [(n, e) for n, e in results if e]
+    for n, e in failed: print('FAILED', n, e, flush=True)
+    if not a.no_index: write_index(os.path.join(a.out, ver))
     if failed: raise SystemExit(f'{len(failed)} entries failed')
 
 
@@ -200,6 +211,7 @@ def main():
     m.add_argument('--modes', default='print,interactive'); m.add_argument('--auths', default='oauth,apikey')
     m.add_argument('--shells', default='bash,powershell-primary' if os.name == 'nt' else 'bash,zsh')
     m.add_argument('--no-index', action='store_true')
+    m.add_argument('--jobs', type=int, default=min(4, os.cpu_count() or 1), help='keys built in parallel')
     i = sub.add_parser('index'); i.add_argument('vdir')
     a = ap.parse_args()
     if a.cmd == 'entry': cmd_entry(a)

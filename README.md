@@ -17,7 +17,7 @@ It's part of an experiment in certifying agent-written code. Details are in the 
 - **`source`:** the npm package and its `dist.integrity`, the hash of the binary, and the generator commit.
 
 ## How entries are made (`generator/`)
-- `generate.py` runs the exact npm release with an **empty HOME, a dummy token and a local fake API**. No account and no tokens are involved, and nothing reaches Anthropic.
+- `generate.py` runs the exact npm release with an **empty HOME, a dummy token and a local fake API**. No account and no tokens are involved, and nothing reaches Anthropic: all other network access goes to a closed proxy port, so no live feature flags are fetched and entries hold Claude Code's defaults.
 - For every key it captures two fixture repos that differ in every repo input. After slot substitution both must give the same template, otherwise the build fails: something unmodelled changed the request.
 - It also repeats one capture, which must give byte-identical output.
 - Interactive sessions are captured by driving the TUI through a pty (ConPTY via `pywinpty` on Windows).
