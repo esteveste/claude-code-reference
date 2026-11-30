@@ -4,7 +4,7 @@ A capture runs `claude` with an empty HOME and a dummy token against context.Fak
 deterministic fixture repo, and returns the first main-thread request. Experiments and the
 generator vary one input at a time on top of these defaults.
 """
-import json, os, shutil, subprocess, sys
+import json, os, shutil, stat, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 import context  # noqa: E402
@@ -15,10 +15,27 @@ DEFAULT_FILES = {'README.md': '# demo\n\nA small fixture project.\n',
                  'src/app.py': 'print("hello")\n'}
 
 
+def rmtree(path):
+    """Remove a directory tree. On Windows git's object files are read-only and a just-exited
+    claude.exe can still hold handles: on failure, make the tree writable and retry; fail loudly if
+    it stays (a stale fixture would silently change the capture)."""
+    for attempt in range(10):
+        if not os.path.exists(path): return
+        try:
+            shutil.rmtree(path); return
+        except OSError:
+            if attempt == 9: raise
+            for dirpath, dirs, files in os.walk(path):
+                for n in [dirpath] + [os.path.join(dirpath, f) for f in dirs + files]:
+                    try: os.chmod(n, stat.S_IRWXU)
+                    except OSError: pass
+            time.sleep(0.5)
+
+
 def make_fixture(path, files=None, branch='main', user=('Fixture User', 'fixture@example.com'),
                  commits=('Initial commit',), dirty=None):
     """A git repo with fixed authors and dates, so its commit ids are the same on every machine."""
-    shutil.rmtree(path, ignore_errors=True)
+    rmtree(path)
     os.makedirs(path)
     env = dict(os.environ, GIT_AUTHOR_NAME=user[0], GIT_AUTHOR_EMAIL=user[1], GIT_COMMITTER_NAME=user[0],
                GIT_COMMITTER_EMAIL=user[1], GIT_AUTHOR_DATE=FIXED_DATE, GIT_COMMITTER_DATE=FIXED_DATE)
@@ -41,7 +58,7 @@ def clean_env(home, auth='oauth', shell='/bin/zsh', extra=None):
 
 
 def fresh_home(home, claude_json=None):
-    shutil.rmtree(home, ignore_errors=True)
+    rmtree(home)
     os.makedirs(home)
     if claude_json is not None:
         json.dump(claude_json, open(os.path.join(home, '.claude.json'), 'w'))

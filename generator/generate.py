@@ -128,7 +128,7 @@ def cmd_entry(a, key=None):
         for name, with_md in (('claude_md', True), ('none', False)):
             variants[name] = build_variant(root, key, with_md, log)
     finally:
-        shutil.rmtree(root, ignore_errors=True)
+        H.rmtree(root)
     meta = {'schema': SCHEMA, 'key': key,
             'source': {'npm': f'@anthropic-ai/claude-code@{ver}', 'binary': binary_info(exe),
                        'npm_integrity': os.environ.get('CCREG_NPM_INTEGRITY'),
@@ -168,7 +168,9 @@ def cmd_matrix(a):
                            'mode': mode}
                     key['claude_code'] = context.installed_version()
                     try: cmd_entry(a, key)
-                    except SystemExit as e: failed.append((entry_name(key), str(e))); print('FAILED', entry_name(key), e)
+                    except (SystemExit, Exception) as e:  # record it and go on, so one run shows every failure
+                        import traceback; traceback.print_exc()
+                        failed.append((entry_name(key), str(e))); print('FAILED', entry_name(key), e, flush=True)
     if not a.no_index: write_index(os.path.join(a.out, context.installed_version()))
     if failed: raise SystemExit(f'{len(failed)} entries failed')
 
