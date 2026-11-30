@@ -10,7 +10,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "9c1548888360c1566333485081815f9b918630d3bc1a534fe1ddb583a6e3e592"
+   "sha256": "b7d2c3030cdb86202a30c68811eff97d02986bb08cdee13b552d8c121fe95671"
   },
   "darwin-apikey-bash-haiku-print.json": {
    "key": {
@@ -22,7 +22,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "82761cace6a5f3e04b0d6fddfc99d00293da843e68c6949cbcab8b56be75c2c4"
+   "sha256": "6525ec907fd6d4552bd8a2de9ea6c7aaa99cfac04213fac2a3c68629cfe8c976"
   },
   "darwin-apikey-bash-opus-interactive.json": {
    "key": {
@@ -34,7 +34,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "51f5deafcdaea1fe54c7ca56cbbb3a2708a442e0c1d68809ad627c15e7f9f4cd"
+   "sha256": "e1a13671c1adcc2f14cc9e707b18d7e1fb70f9f95da975f7d0e600475a5661d5"
   },
   "darwin-apikey-bash-opus-print.json": {
    "key": {
@@ -46,7 +46,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "0a9fd0e950a21ce5832ee6aaf062bef6ae6f76d2e544a76343973e7e2c9b8871"
+   "sha256": "2d5d1e82fb46e911412ba285a5d341eadf1a707a2d6753b36bb3ea37e2d73a6e"
   },
   "darwin-apikey-bash-sonnet-interactive.json": {
    "key": {
@@ -58,7 +58,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "e9702199586568da6655fc0e82084328695fcaf5bdca883d4411772f6538f1bb"
+   "sha256": "7d2acd3263cf0f4f6be0019158807ffe933823bf731bcc0d0001bc339736f583"
   },
   "darwin-apikey-bash-sonnet-print.json": {
    "key": {
@@ -70,7 +70,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "291baf11022826279510b51b68445a9a549ce855f71cc7925dfaabbafbf1354e"
+   "sha256": "aaf73c355b3a4a29e86d85db00071de29fb5992236903e64563cf75b302c9445"
   },
   "darwin-apikey-zsh-haiku-interactive.json": {
    "key": {
@@ -82,7 +82,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "74e1f222d3f55f5e981adf44447df625dcf61a2f7cb8d2074162138e60d13a62"
+   "sha256": "a7fce8fbdfe92d453b6b0f50f2565903c3495e5cd04ec181341e0326942ad42c"
   },
   "darwin-apikey-zsh-haiku-print.json": {
    "key": {
@@ -94,7 +94,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "814bff3794e47407fed6cde63a7aa1fffcaf8efa305e97f9dc699d014f141dc0"
+   "sha256": "24e587e734501faf028bed32f6725ca760ec78e373bcfe4a2788a3068121390b"
   },
   "darwin-apikey-zsh-opus-interactive.json": {
    "key": {
@@ -106,7 +106,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "e7d7530d16d150106c3c13f1bef88ef2d5d27d146eb3853a5f8339faf9cb974e"
+   "sha256": "5effe3afe342261da0d30959bb5579634f29a11b3d7246cd73cdbb3815d77c80"
   },
   "darwin-apikey-zsh-opus-print.json": {
    "key": {
@@ -118,7 +118,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "99b3c0db5fe5a6c93fe2670e7bc9c57f412821f64fe9c2f27d8858bad295581e"
+   "sha256": "c860914c975455455fe49be873b1cd883eee4f8ac70a273e5d3cd4b35ce988ea"
   },
   "darwin-apikey-zsh-sonnet-interactive.json": {
    "key": {
@@ -130,7 +130,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "4bfe3ffb74d5d51c430e669aeb7f7532768109ae07dd090b6385492d511c15eb"
+   "sha256": "87f59c90e8249128b929c4b0947148e0f4fef4dcf1c1f0dbbc94700020b863aa"
   },
   "darwin-apikey-zsh-sonnet-print.json": {
    "key": {
@@ -142,7 +142,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "eab6ad7a4d07d2d3ad94b69a940edf776be16e92240de6d6912122de73b10a13"
+   "sha256": "d1855065331122eff28134235c604f1058631e06f389a51b2de83ab2e87faf9a"
   },
   "darwin-oauth-bash-haiku-interactive.json": {
    "key": {
@@ -154,7 +154,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "426915f6f6f31f4173eaf57de7c2e390e2d2a0e83f5114e7bc5927c6c453fc1f"
+   "sha256": "3a770047b04695c7b3ab479512e7ccf3c30767091aed55ac423777eefa45ea76"
   },
   "darwin-oauth-bash-haiku-print.json": {
    "key": {
@@ -166,7 +166,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "d08bfc4eaaee057738d985b2d182cbe1f4268cd31219c607fafcef3287d2b2ae"
+   "sha256": "b5a051027a55c8940795b4c4ec1b161046ba4e3b3640b1edb0d01e4e0968f6c9"
   },
   "darwin-oauth-bash-opus-interactive.json": {
    "key": {
@@ -178,7 +178,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "b420a054f84b6484b49f9094eabfc7ef811fb258b741ce11844e1b2a0d381278"
+   "sha256": "20e88061ed5edd95118e8f3c39c1a12fbf88e910c012599df2bc7d03b2839432"
   },
   "darwin-oauth-bash-opus-print.json": {
    "key": {
@@ -190,7 +190,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "2af7b9241f772841d6ed6e05ec4378b1f02a3653496bc682fb2115c45bc60498"
+   "sha256": "bfe5e0de20ff09a9d7d863bcc03cc8f81ffdc5efd74029b2aec868f06e8b5679"
   },
   "darwin-oauth-bash-sonnet-interactive.json": {
    "key": {
@@ -202,7 +202,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "220b979ca8d3ed31f20bd1b1ed40e735e1662bfadef99ff8cc8897b904366aa5"
+   "sha256": "b969980d252a4f1e841e78064467af14bf8de5c15f38360ac847c5adbf73a94b"
   },
   "darwin-oauth-bash-sonnet-print.json": {
    "key": {
@@ -214,7 +214,7 @@
     "platform": "darwin",
     "shell": "bash"
    },
-   "sha256": "e5088854c401430ed4bddde0523c84073c0fb86f7da0a52a313a18ac4741d730"
+   "sha256": "f34c5c11d7d641380e591eeef9188f218aeb711a905c6177b15160e2be6dcf93"
   },
   "darwin-oauth-zsh-haiku-interactive.json": {
    "key": {
@@ -226,7 +226,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "cec6874f201bc0bf7394508f25df2b6bbdbee6dce7a3b98bb57445fe77955caf"
+   "sha256": "479e28c1d9b53014a936dcbd877322ac8dd62218eea904ca79d58a78c6f1d702"
   },
   "darwin-oauth-zsh-haiku-print.json": {
    "key": {
@@ -238,7 +238,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "f99ff841b2867d65d9bd88ce5f1c5af69f53515dce1578e7af71ca9309766263"
+   "sha256": "a56990d1185b447243bb711b58edfcec9e98380566bb79ca03331aba97ab82f7"
   },
   "darwin-oauth-zsh-opus-interactive.json": {
    "key": {
@@ -250,7 +250,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "0d7792a64fe2854394899b2d27ed540aebb30b7897ebb238ea91b0f09defb86d"
+   "sha256": "9da32c3361c85982fe42c9b7214a3ea822b3ab0caa41dec746a82e2bd80145d1"
   },
   "darwin-oauth-zsh-opus-print.json": {
    "key": {
@@ -262,7 +262,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "194992afa98911a216c67f49b0b9682731c35bd9471c289773c5b293e67a39a1"
+   "sha256": "68575d89d5caf7344403535784da1886afaf6ced836428025498588d9e17ecfe"
   },
   "darwin-oauth-zsh-sonnet-interactive.json": {
    "key": {
@@ -274,7 +274,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "6afd34c41928eec9f2080cab8b66bea9a689be5e629816cc1214eabb394d204b"
+   "sha256": "e549329865d1e953a8701f327579d946fec0388766f9b212a19013a0834accfe"
   },
   "darwin-oauth-zsh-sonnet-print.json": {
    "key": {
@@ -286,7 +286,7 @@
     "platform": "darwin",
     "shell": "zsh"
    },
-   "sha256": "0e9312901b126c8ffaf25c84701cfdfc9ca4353df73c2e0bcb2584f70d6d6fe1"
+   "sha256": "96535afa88694f240bf409ffcefc45a8043e81357dfeca4596c5319ffc6cd254"
   },
   "linux-apikey-bash-haiku-interactive.json": {
    "key": {
@@ -298,7 +298,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "76ccf9c0fe093d55f199ab05d916765c905613405b516af5cb8f1f4810bd4cdb"
+   "sha256": "1bee01a0bda9c4521773c9e8b7457215354330fa7ca54a597c1d3db2960fb3b8"
   },
   "linux-apikey-bash-haiku-print.json": {
    "key": {
@@ -310,7 +310,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "dbb83fe98bd4b89dec968002f7199950414811b579576d742dbe7076e4a9514e"
+   "sha256": "ca2bfa986e1bc9c8c58b12d38d329c717dd8753e968a0532daba1d1062c98ece"
   },
   "linux-apikey-bash-opus-interactive.json": {
    "key": {
@@ -322,7 +322,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "d58c0d29977ca7d77cf4e422689f9aa50fe04b90404b1b3a7f18b050cf7514dc"
+   "sha256": "db2933b08a06cf3a54ede2fbc41c413f58b3f70e3534d324626292f11a9b4b41"
   },
   "linux-apikey-bash-opus-print.json": {
    "key": {
@@ -334,7 +334,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "c129f12bfd3fa077e8974b84caa659762873961526126093ac2924c3cbdb8340"
+   "sha256": "17bef7213a4ba4f465565fb54b11c89eaab5658095ac0ace6916345f5a1e83b1"
   },
   "linux-apikey-bash-sonnet-interactive.json": {
    "key": {
@@ -346,7 +346,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "85df69e85e6f3c52c4f2cb55e501e85415e284d6b8c4e3b0c104d69a54d88cfd"
+   "sha256": "35ef8ff4e74967bca9f92f1834a79f69751fa1b131bd89a5dc248730c710b7f5"
   },
   "linux-apikey-bash-sonnet-print.json": {
    "key": {
@@ -358,7 +358,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "30b9c1b7eb09eae737f338a8ec609dc36c93b97416eaaeb959f48ef7dbb163ab"
+   "sha256": "05251e46effec1f22514261872e1a2f38e02f15316ba403fa84f897666683e87"
   },
   "linux-apikey-zsh-haiku-interactive.json": {
    "key": {
@@ -370,7 +370,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "a7a1cb3e96d65b17a4b33a9ff69d9e29133054ee1faf3b1247e0f9efea46d982"
+   "sha256": "f1053a4c0d64f5990826458ffcbe5f48ecbcfad109f294e916e2a302a1e27638"
   },
   "linux-apikey-zsh-haiku-print.json": {
    "key": {
@@ -382,7 +382,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "48a257673fa177b12388df4de923f5261427c33c84c327e5dd5d05e1c1ced233"
+   "sha256": "b8c0f35b77c178f39b4756d470905b32bbf976277b075fa56c5cee4a0c820d1d"
   },
   "linux-apikey-zsh-opus-interactive.json": {
    "key": {
@@ -394,7 +394,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "10250b633668dadcaf803756a949830ca639a0a1cc98e63a34de2c7c251562fb"
+   "sha256": "1f570e04237e519be8b14179c39b09656944c4a9f5778615f3309fa076d6dd30"
   },
   "linux-apikey-zsh-opus-print.json": {
    "key": {
@@ -406,7 +406,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "76e3b718ae6c2788b9efb01c798bce8eb3e4aedaef08e9f3732163ba09026872"
+   "sha256": "ed8c2847fb0415d7a36affc8778e6f6e876b08b37e3bab725379a2639a9d729c"
   },
   "linux-apikey-zsh-sonnet-interactive.json": {
    "key": {
@@ -418,7 +418,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "570acd14739221569a44c2a008bb9603721ec25dc6aac1ad160f4260a136a266"
+   "sha256": "e92e6bebd31cfb9fdc5d28e4d4a96be5223951bae6e02444c8f6b376008c647e"
   },
   "linux-apikey-zsh-sonnet-print.json": {
    "key": {
@@ -430,7 +430,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "9a565cd7f31f34db8998078a036b8896949e0b5fca393e3e66a319a149929382"
+   "sha256": "9766068d4fbb23baa8b3a7c0471aaacb1ab58fb9965eb7f539b43b9198c574a0"
   },
   "linux-oauth-bash-haiku-interactive.json": {
    "key": {
@@ -442,7 +442,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "9d1b52f92805b9097399629e77eb50496129177f7a7e0e298fa52600ca83da5e"
+   "sha256": "bff6012ee2d51cb1e76f07ecb765761e6ae23595f8c43df37d78a1456f6b1ccf"
   },
   "linux-oauth-bash-haiku-print.json": {
    "key": {
@@ -454,7 +454,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "bb0ea220859dcf05df18fc6226501fe489c3bbc8a87b817a78ed086ec6ad2935"
+   "sha256": "45a4e091f58caad91396092e7d67497abd77b782a1a9a86880b906ca4fd85eb4"
   },
   "linux-oauth-bash-opus-interactive.json": {
    "key": {
@@ -466,7 +466,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "871c35d4aefd169638e2de2b5e2c2dbeaed4b27a848f958894684a67a28bfa9b"
+   "sha256": "8f692889011b390e5a938d05f56fe8d34df934c2d660b08a77ae0f2f4f85f7eb"
   },
   "linux-oauth-bash-opus-print.json": {
    "key": {
@@ -478,7 +478,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "195d6151c576013998b4bafbd08a53220658bfb0ce3db84d914984e6ef97a1de"
+   "sha256": "e8db8951e7346ed0d40df86b31fbdd5c136e364a9042d7c591f4e5e00536b86d"
   },
   "linux-oauth-bash-sonnet-interactive.json": {
    "key": {
@@ -490,7 +490,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "140639da174d63ab144117dbf10e116c31df1b7711a3f57d49c74cce90808aec"
+   "sha256": "d9f65e70cfe3f8255b647bb1614e62e5c472072023f6b80dc2ddd5fa90cfa908"
   },
   "linux-oauth-bash-sonnet-print.json": {
    "key": {
@@ -502,7 +502,7 @@
     "platform": "linux",
     "shell": "bash"
    },
-   "sha256": "4c10f7efa078f6c2c737b153cf5d4df2f015845bd48043e15547a3c32377dee5"
+   "sha256": "37535587f04c98299d94ab16667864e91b6ea7f837382dc52a21c3109b6d14bc"
   },
   "linux-oauth-zsh-haiku-interactive.json": {
    "key": {
@@ -514,7 +514,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "5f929aec4efdd51b30c157b7ed0482b8129729b3cbc00fb3de04d931b5085a78"
+   "sha256": "71991a4a4da38aba4f2089c5faa808d70ade9227c6c3f9d166e83ceb19d06856"
   },
   "linux-oauth-zsh-haiku-print.json": {
    "key": {
@@ -526,7 +526,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "3487934c10e2e03ed68b6e998d477ece8105b114af6a2a3c182f00f7ecc4dc18"
+   "sha256": "bf16116db81473ce36562091573836d4626ba3679649a296e8cf915125bd8df4"
   },
   "linux-oauth-zsh-opus-interactive.json": {
    "key": {
@@ -538,7 +538,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "c3d73c454fcbe8e8c9536708e3c6c828360abf9eefe1efcce28fb92d08e065ef"
+   "sha256": "6c371e57baf75e293c4caf8ee2500d6519a848ea62974ee81104a14fdde8ccc5"
   },
   "linux-oauth-zsh-opus-print.json": {
    "key": {
@@ -550,7 +550,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "d5cedb54a8bc6c16755638e8e8c604cfee194e72a03d04b1309810b655b672af"
+   "sha256": "3939e5936bcdcc661f33de46031a1020f94f0af1b96fabfafda86f58a5bb2641"
   },
   "linux-oauth-zsh-sonnet-interactive.json": {
    "key": {
@@ -562,7 +562,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "4801cf16258f9870143db98976de3573bdd9caf01dbe68b3cdcd1e00821a7bd6"
+   "sha256": "645b99fd2b8f98401d7b60b6df89ef91e139e6d1efef189ed3697917ebc3fcf4"
   },
   "linux-oauth-zsh-sonnet-print.json": {
    "key": {
@@ -574,7 +574,7 @@
     "platform": "linux",
     "shell": "zsh"
    },
-   "sha256": "a6a9e41e704798f218421d8cfa91c211101d79d33e599f286795d4b0dc198d48"
+   "sha256": "8ccf51df32f609a9d5792a7135f2c828ec908eff49dba13ee2c67e9121365249"
   },
   "win32-apikey-bash-haiku-interactive.json": {
    "key": {
@@ -586,7 +586,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "00f3b07e6b50404a8ddd8fc93051d4b58d7f085aca6e22b478a486267bec0a4d"
+   "sha256": "65c500f5a6e1a1b4d405319207530e7639d290beb1f91cd8c24a06d2a04e0a04"
   },
   "win32-apikey-bash-haiku-print.json": {
    "key": {
@@ -598,7 +598,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "04039d43dc032d730e0f7b5cbe639465049d50d71a3ab7180b6d801ff7446b64"
+   "sha256": "9f03cc841f6680586384054a3a297939fdc183a56df99a67b739a9341549c8db"
   },
   "win32-apikey-bash-opus-interactive.json": {
    "key": {
@@ -610,7 +610,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "820307c083695632c59c18e886417d9d7725dd9a1d47e2a3fddc15d1bbc84dae"
+   "sha256": "70f1969f3c05f0684472c22c8bb72e95a593c34b88c22c69e8ad29ecb2bf0c17"
   },
   "win32-apikey-bash-opus-print.json": {
    "key": {
@@ -622,7 +622,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "324c9450f5dbad560debc780d8b681cb10337bd0f7d8d05f198edc1960a788ef"
+   "sha256": "5ba6cb33d27bcd713cd0ecc4949625b2ae3d7ceb118d7702b28dc968b6d215cc"
   },
   "win32-apikey-bash-sonnet-interactive.json": {
    "key": {
@@ -634,7 +634,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "3e275e254d8813ef832ee26802896a4d5fce21ea79459a6edd62ab8dc502f725"
+   "sha256": "46d7a2287748d8e9e756526a2f7e0b6574f4dd9fce1a9552bdc0dc81ad39b90c"
   },
   "win32-apikey-bash-sonnet-print.json": {
    "key": {
@@ -646,7 +646,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "354b3debf7e581289a5fda3b9a1d562a03e8f71cca0f6cc4345843ed7a37a6e5"
+   "sha256": "77e4ccecdca2930181c352d563bb20a717964c34eee37e6d51d9ecace7df1cc8"
   },
   "win32-apikey-powershell-primary-haiku-interactive.json": {
    "key": {
@@ -658,7 +658,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "c0c02891c906abd8d9373c5fe6f2f70e6cc8210adea44b8c39a956989afa62ae"
+   "sha256": "f55a7b712665716087b16a5fe68385a441ad8c79d5e23f1bcbb5ec3e99ce55d7"
   },
   "win32-apikey-powershell-primary-haiku-print.json": {
    "key": {
@@ -670,7 +670,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "81d3f29604bb6194c167dc90d283fb1addfe6994f4bdf111c05a0f1effe967c2"
+   "sha256": "ea22dcaf459339d97e2649bfc0c9b28e8aeb6a9260a8d952aa80bf8381b780fb"
   },
   "win32-apikey-powershell-primary-opus-interactive.json": {
    "key": {
@@ -682,7 +682,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "91bfa4b37a05fbc5d020ecffc910b43af03912da266d3b7e8aa837144053e1a1"
+   "sha256": "217856b007d31770b7079b79c4e7658f4efc34861c69103e1d8bb922b8fee636"
   },
   "win32-apikey-powershell-primary-opus-print.json": {
    "key": {
@@ -694,7 +694,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "16456c1d391180aa3ea9989a66e64a78732db8093c6e84e6b25bb1e739f86341"
+   "sha256": "f8b7addc32a6af1c1f82a0e130011132c09355df099cd389154e1b25592a19ec"
   },
   "win32-apikey-powershell-primary-sonnet-interactive.json": {
    "key": {
@@ -706,7 +706,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "ec0cffdbe01d843ca64b9c3f66a9defb8007c1231466445c488495644449033d"
+   "sha256": "4d71e8d43eb3c60bf786f9796863bc1ae342c6f52c116b160836eb98036f3db3"
   },
   "win32-apikey-powershell-primary-sonnet-print.json": {
    "key": {
@@ -718,7 +718,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "a0bb9d04c0c64b0c074113dd8de032f64fa19c5ad0a93c7a5b75a6fe3e193cba"
+   "sha256": "7ca12ca4d554d99038b594e92e0164fde1ec5a442f3f6044b79b3d5807a1dd3b"
   },
   "win32-oauth-bash-haiku-interactive.json": {
    "key": {
@@ -730,7 +730,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "c1119a39f8e13e69b4e9fdbc9f6a7592afef54ec8f94abf18fddab4a1e7e3f9a"
+   "sha256": "c9b15aae0e4e92e7990d9f23275429dcffd74e911540fb3fe2e74716fe019bb0"
   },
   "win32-oauth-bash-haiku-print.json": {
    "key": {
@@ -742,7 +742,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "cf2f9e524cefb6a5fe3ac083fc6a15bd063d47e76e6d88830bd29846cca50489"
+   "sha256": "7d106869e72babd5aea4c8481a76e95ddc35bb47a9cbc611f57bf1813d85eeb8"
   },
   "win32-oauth-bash-opus-interactive.json": {
    "key": {
@@ -754,7 +754,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "7ac4f81a4fb3a079c2b2faad3341aae07b38d136968ba9f4705e2c033d355d48"
+   "sha256": "1d42f53ba8623b49861d7c81c89d951d6eb2f897069500056f64875734970369"
   },
   "win32-oauth-bash-opus-print.json": {
    "key": {
@@ -766,7 +766,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "86696e9ee547f124a38f0a2d90b85cc54aa3e2fded3ea6647dac3ee26dca5980"
+   "sha256": "10276231a81b08aef7bf8b1011d46d7751f597a717626e3af8f4cba409d73fa4"
   },
   "win32-oauth-bash-sonnet-interactive.json": {
    "key": {
@@ -778,7 +778,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "a5abfbaaab966a8505a71c04bb476c6b7f33839f35531ba9136040a05e0c8438"
+   "sha256": "c867e35a0077a63974791c7f08742d41fd9d904619a27ca262c7368543539261"
   },
   "win32-oauth-bash-sonnet-print.json": {
    "key": {
@@ -790,7 +790,7 @@
     "platform": "win32",
     "shell": "bash"
    },
-   "sha256": "91771f058c27a694ff05c1b223a0b2f4660e498c3b6da6e7d7f21b23bed1b504"
+   "sha256": "f3b4f67a1ec2c38084e524a34247cdb7204d936e66b09a3eecb621c20d7f18d6"
   },
   "win32-oauth-powershell-primary-haiku-interactive.json": {
    "key": {
@@ -802,7 +802,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "fef66726f22977995dde71310abb0e3d7f3165c4fea84119d6164a312b16fa67"
+   "sha256": "74b70a6e4374d1acf00902da723fe96ad71b3f0038672818f77b839e502d6865"
   },
   "win32-oauth-powershell-primary-haiku-print.json": {
    "key": {
@@ -814,7 +814,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "6db0e4d5640ef234f17fde4a5edf7e1b964c4afca2b04c86a61ee2860855e0ab"
+   "sha256": "7c538fb62c250acb4ce06f23238e9014f449a04c2d1d2dba0357e9217cb9cf48"
   },
   "win32-oauth-powershell-primary-opus-interactive.json": {
    "key": {
@@ -826,7 +826,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "72511003d380ff490d19e10ef564849314695b41a08eae2dc209790c5afa9c78"
+   "sha256": "1f0eb12d5c67eaec4c478435952f0a81dfd0b44930b471a45abfe74d6a094c0a"
   },
   "win32-oauth-powershell-primary-opus-print.json": {
    "key": {
@@ -838,7 +838,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "85f55719eecfc7a33ae5e89cf6e1c7f23459de46bbf85cda66d6152be400cb58"
+   "sha256": "3f6939203f6dd48ffa87a3ea5785a9867dafba2090c18fc2eee51e772e91340f"
   },
   "win32-oauth-powershell-primary-sonnet-interactive.json": {
    "key": {
@@ -850,7 +850,7 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "dfdb9d81ebae8e0f90ae9ebf04ea6f41bda916fe14068af079a50bb0edb9a495"
+   "sha256": "b33a9190b2074cb0ddb2236f9a5830bcff3dbd283846a88cbe96ad94de3b73ff"
   },
   "win32-oauth-powershell-primary-sonnet-print.json": {
    "key": {
@@ -862,7 +862,225 @@
     "platform": "win32",
     "shell": "powershell-primary"
    },
-   "sha256": "229aad2bb9139fd357d133225f928d957f05f6c17aa3d015ff2fe5b84879943a"
+   "sha256": "daca3d6e2e125b0c5459a78a5f6aa5c94e91c5f4a260e6433dab01eadfa8dcab"
+  }
+ },
+ "flags": {
+  "darwin-apikey-bash-haiku-interactive.json": {
+   "sha256": "382a31ed0239a99bc054d8ebbc1000670c4d6058d0138a7c2e81e2dd03d4d039"
+  },
+  "darwin-apikey-bash-haiku-print.json": {
+   "sha256": "21870eeda0537134674488ad193da431138d7794a20659545c81f18f6089abcb"
+  },
+  "darwin-apikey-bash-opus-interactive.json": {
+   "sha256": "5dad040ee5ac614b0fc400b13fcd7441da17c0a0800115fd7d68e5ba2208643b"
+  },
+  "darwin-apikey-bash-opus-print.json": {
+   "sha256": "ffde96b3b6e25e97c24c522d854892f5bb2c7ef2600bd5f806ec91ffdd5e8058"
+  },
+  "darwin-apikey-bash-sonnet-interactive.json": {
+   "sha256": "e0e08a932f49fc1607880011a1c258dcd2e4346d4def84171d0aaf47ed7d27a6"
+  },
+  "darwin-apikey-bash-sonnet-print.json": {
+   "sha256": "64e10b68477fc62b2f2f101a0accac57b8b55dca338f96d692b70e1781e35ece"
+  },
+  "darwin-apikey-zsh-haiku-interactive.json": {
+   "sha256": "fee4605dae4889b9b6a16139affa84a595ebb234f6b86b44285c3fa80eb86399"
+  },
+  "darwin-apikey-zsh-haiku-print.json": {
+   "sha256": "480d5c6aaa530d59b17c5a89612cd7fc7f5d7fd86bebd84b73832ac38e881501"
+  },
+  "darwin-apikey-zsh-opus-interactive.json": {
+   "sha256": "e60cb74cd3a3d52c14fb60650fd02cb21c2a380712ad44d527b33cd81be99361"
+  },
+  "darwin-apikey-zsh-opus-print.json": {
+   "sha256": "79b5f6bd71ecd6f60def0b2050b2f57288db7f44fb26dfa0d997308112f9df5d"
+  },
+  "darwin-apikey-zsh-sonnet-interactive.json": {
+   "sha256": "439a453df98ea26282ce5a4393946ea26aa667c02e406bf8f91cebd3e79dbf2c"
+  },
+  "darwin-apikey-zsh-sonnet-print.json": {
+   "sha256": "800d4c120cbb5cbfa2a52e0de6a4cfa2a7141888610704b5a130845b79fa1f72"
+  },
+  "darwin-oauth-bash-haiku-interactive.json": {
+   "sha256": "4fc13fbfdebe4e9b3f1c2677049f5fc4c3aa7abd585b97a517d1d1527b84a650"
+  },
+  "darwin-oauth-bash-haiku-print.json": {
+   "sha256": "f1387c63bffaa2e69bd10af561cb3f9b88088caffec98a0bc2cd3eb579f11947"
+  },
+  "darwin-oauth-bash-opus-interactive.json": {
+   "sha256": "c2064df1593571327af67fdb10ad9161bc4bb74143636e343283e7031eec652c"
+  },
+  "darwin-oauth-bash-opus-print.json": {
+   "sha256": "dff35c69c29d64c6979aa4db78d8afb55b5726bac2107411eb9282e75532bf92"
+  },
+  "darwin-oauth-bash-sonnet-interactive.json": {
+   "sha256": "68daafab1c32fc4e6d49ed8a26f04afeb49ad2453348cd7d2f200ba9e0ccdfdd"
+  },
+  "darwin-oauth-bash-sonnet-print.json": {
+   "sha256": "bff5e4a404c6d566a52d119b0ac8c97afb2d1f0da655f895ceeed087798046c2"
+  },
+  "darwin-oauth-zsh-haiku-interactive.json": {
+   "sha256": "b4b2117cfad266d77ca217b2d2c2a32779e3f7579c76438c9f62a2c19fc7f64b"
+  },
+  "darwin-oauth-zsh-haiku-print.json": {
+   "sha256": "2c4ab13c0d23c308afde12a03738f9b25818b2149799a8f02c7e2774566d169f"
+  },
+  "darwin-oauth-zsh-opus-interactive.json": {
+   "sha256": "8f7322577d371093192db3f6e2654a4d85705aee8843f25a9aeddeddd2dbfec0"
+  },
+  "darwin-oauth-zsh-opus-print.json": {
+   "sha256": "7cd51f90554736ad29debe9d861deed1990f503fbe1f6043d0b2b621d182a4c7"
+  },
+  "darwin-oauth-zsh-sonnet-interactive.json": {
+   "sha256": "92997d7ef25ca35eb2c90d879d6481d9171ec21893e8a596a75da6195a8cbfa9"
+  },
+  "darwin-oauth-zsh-sonnet-print.json": {
+   "sha256": "f25911d8d221adb40d9fb76cd7ddff836ffd8cdd97c1320acdeb9097da7de6b4"
+  },
+  "linux-apikey-bash-haiku-interactive.json": {
+   "sha256": "e62a6e315e1d188cb0e1524ec97deaf8baca7d2681463c06dff7bb5753e271c2"
+  },
+  "linux-apikey-bash-haiku-print.json": {
+   "sha256": "ccdd161fe56f8d3f327b25daaec25e724463a1721077a11dd37f472e76fed293"
+  },
+  "linux-apikey-bash-opus-interactive.json": {
+   "sha256": "29eff5dc4a2a99e4f78c1ea3523d32cd345b5b744de44ef6331b1063c119bd90"
+  },
+  "linux-apikey-bash-opus-print.json": {
+   "sha256": "d806a224c715c55ebf124dd34429b0b8fae003c221e39ae867395082bf0b612c"
+  },
+  "linux-apikey-bash-sonnet-interactive.json": {
+   "sha256": "ccef04adb8b69c2cf1d5cf6c9b90b5f17dd3275bcfcc13ea630385e4007aef1d"
+  },
+  "linux-apikey-bash-sonnet-print.json": {
+   "sha256": "b3bb59c1e1a9c1b6839e31d5c3c6847e450afe781a465139baa387a97fa505da"
+  },
+  "linux-apikey-zsh-haiku-interactive.json": {
+   "sha256": "f22476b34930f89023285a9746c8d1d63c75fc5ce8b855145ad68ad070ea7c2d"
+  },
+  "linux-apikey-zsh-haiku-print.json": {
+   "sha256": "95028ec3d30202ceed76c7b347b0eabd4a186b902d324de7a118939b041748f5"
+  },
+  "linux-apikey-zsh-opus-interactive.json": {
+   "sha256": "be59cbf118136a3cd276d4bda455fecaa492fe89b15792e83f92973f0be3d40a"
+  },
+  "linux-apikey-zsh-opus-print.json": {
+   "sha256": "d7a2bb7a2ab0cc9118608af0c6b63564afb00761267b8c5a93e2b3b9f1911148"
+  },
+  "linux-apikey-zsh-sonnet-interactive.json": {
+   "sha256": "cfbf5e94ed520a380451db770e83fc60fc834c942a9201421d9a87958522f716"
+  },
+  "linux-apikey-zsh-sonnet-print.json": {
+   "sha256": "9c93d70cdd34acba88c162e338747f044346cd1633c4cb718884bd17c09d4d0f"
+  },
+  "linux-oauth-bash-haiku-interactive.json": {
+   "sha256": "00c39e8ecf26fed9ef2e224620e6ac862ded15c87dc9a76b4c0ad73cb6101719"
+  },
+  "linux-oauth-bash-haiku-print.json": {
+   "sha256": "2bfcd6971d7b764b4754ee21e19d01cfe84fee12ae7ee22cce810768020a8813"
+  },
+  "linux-oauth-bash-opus-interactive.json": {
+   "sha256": "2d6262d276232155aa6fa122136a148cdf12963a2584c8502e1fab2ce5936de2"
+  },
+  "linux-oauth-bash-opus-print.json": {
+   "sha256": "4ccf4dcea3dea5e491532c7aa02b05ddee51a37a89084cf99b8a20dd388af5cb"
+  },
+  "linux-oauth-bash-sonnet-interactive.json": {
+   "sha256": "2e569614cb942642cad74eaab5df099e3c65cf4db8e71826048df02c7ae928af"
+  },
+  "linux-oauth-bash-sonnet-print.json": {
+   "sha256": "ef89592d1917fd840d68409f4f3dabd918b0515a31511afb5441d1762e51fd6d"
+  },
+  "linux-oauth-zsh-haiku-interactive.json": {
+   "sha256": "61373c0cca1c745b392c52d4ea2ad28d75d125845dc17e7f95fbef31221b2223"
+  },
+  "linux-oauth-zsh-haiku-print.json": {
+   "sha256": "6d7e04cb87f4be3b8c1fee691849417ad5178a368b2ba99e36d5395ba6876d57"
+  },
+  "linux-oauth-zsh-opus-interactive.json": {
+   "sha256": "033b8523aa1aa1e0c884250207fe83a2938c178aeaa4fdf2c14b14ff7b658355"
+  },
+  "linux-oauth-zsh-opus-print.json": {
+   "sha256": "b266748d5a9cf24df17637856819dea31b2ce525f67437826ee6fda789a7f0cd"
+  },
+  "linux-oauth-zsh-sonnet-interactive.json": {
+   "sha256": "7b6c7a9f86366bdec2d9c725a7e482e0150afa573f95b381fc33d57cfb57a7c6"
+  },
+  "linux-oauth-zsh-sonnet-print.json": {
+   "sha256": "62aad7d0a3aeffcffa96fc362919324a5575e34b4bc6cbd5fd666f997afd6cc9"
+  },
+  "win32-apikey-bash-haiku-interactive.json": {
+   "sha256": "452486308ed86ab309f647121ff8a18b1d9c94484f833166a245be0c8c74f1da"
+  },
+  "win32-apikey-bash-haiku-print.json": {
+   "sha256": "c2eca7e6b5b4d1e18f558ae112c6290957fab0242f132cb6253c1ea9769962fa"
+  },
+  "win32-apikey-bash-opus-interactive.json": {
+   "sha256": "94284ffc75aaaa04df93537685dbcb17f2cdb0af59d16737ced95a8f8ea9ff3c"
+  },
+  "win32-apikey-bash-opus-print.json": {
+   "sha256": "f912c4fde62d3a23dbb0ae8d31905603b9a8357408dbd84da7557fe8fcca125a"
+  },
+  "win32-apikey-bash-sonnet-interactive.json": {
+   "sha256": "fd230ad35e37321c410177fb19abe63e3e30ce88b2fcf8eb0c81991dc2d02c02"
+  },
+  "win32-apikey-bash-sonnet-print.json": {
+   "sha256": "a63f4d11e56562f2bff6e3a936ddd1b12338b38f822a2274de5f23a417986875"
+  },
+  "win32-apikey-powershell-primary-haiku-interactive.json": {
+   "sha256": "b752d1b67363374d519b1bb992d10bac0a8ac01cbc64d8506bdd78fcf75d34af"
+  },
+  "win32-apikey-powershell-primary-haiku-print.json": {
+   "sha256": "5048dd23056dbdf41349ab4ad292375e88f087fbea060af003fefb47751ba75b"
+  },
+  "win32-apikey-powershell-primary-opus-interactive.json": {
+   "sha256": "442f44684df61ddef14f04ab2813e803c98551966781e5da0f891480e4751c06"
+  },
+  "win32-apikey-powershell-primary-opus-print.json": {
+   "sha256": "7206ad54007d593ed378360a471aa2dd5db75f472514216bcbc0196a00f8a5ce"
+  },
+  "win32-apikey-powershell-primary-sonnet-interactive.json": {
+   "sha256": "dcfd4a19d57f5d80ef433851b6a3ba4e831ea3c18f0ecd2726075e77b9d6c086"
+  },
+  "win32-apikey-powershell-primary-sonnet-print.json": {
+   "sha256": "00265b181bf0819a55a3dbb33737c75ae4b47ef737b87a7431d994c1b90ad90d"
+  },
+  "win32-oauth-bash-haiku-interactive.json": {
+   "sha256": "eeb90beb9b5a3a9f9f4a0dc46bb86ec1d2c66bb66f4259099204b798ca4db5a2"
+  },
+  "win32-oauth-bash-haiku-print.json": {
+   "sha256": "50ee2007b2002f995b0b7be1d32c6251c10d511374b41c9eda3f03ae9638d5ca"
+  },
+  "win32-oauth-bash-opus-interactive.json": {
+   "sha256": "48a0f32cd784dba4969613e6309ed068072381283de6c443aa93b227b3175692"
+  },
+  "win32-oauth-bash-opus-print.json": {
+   "sha256": "b4b5c087453787bd410d6d40cb8853604cd442f8deb581c2dca30b661a5c5c93"
+  },
+  "win32-oauth-bash-sonnet-interactive.json": {
+   "sha256": "74c350376ddb1c8356ee9f8f20e36ddc90762d09e4ba1fcfb9e1513c133a3b65"
+  },
+  "win32-oauth-bash-sonnet-print.json": {
+   "sha256": "e3c4fc9aa6272019ced71c0d920d23a7db6657fde5e45bd92d0d85bfd6741d1a"
+  },
+  "win32-oauth-powershell-primary-haiku-interactive.json": {
+   "sha256": "911f6c2ac62d8de680f8870e28b5366f44394a0f480bef413f652ca478dbc109"
+  },
+  "win32-oauth-powershell-primary-haiku-print.json": {
+   "sha256": "93bbd61cda495da463add1ee210176775ff91b3607b13b5b542f81c4ca552880"
+  },
+  "win32-oauth-powershell-primary-opus-interactive.json": {
+   "sha256": "ae25b446fdc94fa0abf327d39b986e646ad40b4657be6f122c2489c6b1fb940a"
+  },
+  "win32-oauth-powershell-primary-opus-print.json": {
+   "sha256": "b36ba73e1d97566993998ba2486b0b50663e8e75bfd6314843c7ca70d12eab93"
+  },
+  "win32-oauth-powershell-primary-sonnet-interactive.json": {
+   "sha256": "843738381ccf386dc89a85e0c300cfe510b7f97c6dc807a7d1bc8367d411e5d2"
+  },
+  "win32-oauth-powershell-primary-sonnet-print.json": {
+   "sha256": "6b01ed7685a779856acb73fea35c275b50180644c59197bd9a1eae34dc4fafa8"
   }
  },
  "schema": 1

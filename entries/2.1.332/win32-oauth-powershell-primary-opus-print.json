@@ -19,7 +19,7 @@
    "path_kind": "npm",
    "sha256": "e6652f9170a07df45f1db3e0520f1df0f7b385181ff74f70f49398a67b5fd320"
   },
-  "generator": "esteveste/claude-code-reference@777e9dae87e61d7161af58258b369c69786d378e",
+  "generator": "esteveste/claude-code-reference@ff60baeb014631a2224ee7897292fb06fbafa73a",
   "npm": "@anthropic-ai/claude-code@2.1.332",
   "npm_integrity": "sha512-tvSh6bLvEbd97APD31AnojOrRC3AmcRj5R8sF8QIQitu3x2ucOb1kKmTkGDw41kjva+CGJfpkt+wYouk6yv56Q==",
   "os": "Windows 2025Server"
