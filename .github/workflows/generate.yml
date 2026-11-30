@@ -1,0 +1,108 @@
+# Builds the reference entries for one Claude Code version and publishes them with a signed
+# (Sigstore) GitHub artifact attestation. No secrets: Claude Code runs with a dummy token against a
+# local fake API, so nothing reaches Anthropic and no account is involved.
+name: generate
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Claude Code version (empty: the latest on npm)'
+        required: false
+  schedule:
+    - cron: '17 6 * * *'   # daily: picks up new releases
+permissions: {}
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      integrity: ${{ steps.v.outputs.integrity }}
+      skip: ${{ steps.v.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: v
+        env:
+          WANT: ${{ inputs.version }}
+        run: |
+          v="${WANT:-$(npm view @anthropic-ai/claude-code version)}"
+          echo "$v" | grep -Eq '^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,6}$' || { echo "unexpected version: $v"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "integrity=$(npm view "@anthropic-ai/claude-code@$v" dist.integrity)" >> "$GITHUB_OUTPUT"
+          if [ -f "entries/$v/index.json" ] && [ -z "$WANT" ]; then echo "skip=true"; else echo "skip=false"; fi >> "$GITHUB_OUTPUT"
+
+  generate:
+    needs: plan
+    if: needs.plan.outputs.skip != 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        mode: [print, interactive]
+        auth: [oauth, apikey]
+    runs-on: ${{ matrix.os }}
+    permissions: { contents: read }
+    timeout-minutes: 60
+    env:
+      V: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install zsh (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y -qq zsh > /dev/null
+      - name: Install Claude Code from npm
+        run: |
+          npm install -g --silent "@anthropic-ai/claude-code@$V"
+          claude --version
+      - name: Generate entries
+        env:
+          CCREG_NPM_INTEGRITY: ${{ needs.plan.outputs.integrity }}
+          CCREG_GENERATOR: ${{ github.repository }}@${{ github.sha }}
+        run: |
+          python3 generator/generate.py matrix --out out --version "$V" \
+            --modes "${{ matrix.mode }}" --auths "${{ matrix.auth }}" --no-index
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: entries-${{ matrix.os }}-${{ matrix.mode }}-${{ matrix.auth }}
+          path: out/
+
+  publish:
+    needs: [plan, generate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      V: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts, pattern: 'entries-*', merge-multiple: true }
+      - name: Collect entries and write the index
+        run: |
+          mkdir -p "entries/$V"
+          cp artifacts/"$V"/*.json "entries/$V/"
+          n=$(ls "entries/$V"/*.json | grep -vc index.json)
+          echo "$n entries"; [ "$n" -eq 48 ] || { echo "expected 48 entries"; exit 1; }
+          python3 generator/generate.py index "entries/$V"
+      - name: Sign (artifact attestation)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'entries/${{ needs.plan.outputs.version }}/*.json'
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "entries/$V"
+          git commit -q -m "Reference entries for Claude Code $V"
+          git push
