@@ -51,7 +51,7 @@ jobs:
         auth: [oauth, apikey]
     runs-on: ${{ matrix.os }}
     permissions: { contents: read }
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       V: ${{ needs.plan.outputs.version }}
     defaults:
@@ -80,6 +80,10 @@ jobs:
         run: |
           python generator/generate.py matrix --out out --version "$V" \
             --modes "${{ matrix.mode }}" --auths "${{ matrix.auth }}" --no-index
+      - name: Flag catalogues (account feature-flag fragments for the entries built above)
+        # Each public flag set in flag_sets/ is captured alone, offline, and every span it changes is
+        # recorded by position in the entry (generator/flags.py). No account or snapshot is needed.
+        run: python generator/flags.py matrix --flag-sets flag_sets "out/$V"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -107,11 +111,18 @@ jobs:
           n=$(ls "entries/$V"/*.json | grep -vc index.json)
           # macOS and Linux: bash/zsh; Windows: Git Bash / PowerShell as primary. x 2 auths x 3 models x 2 modes
           echo "$n entries"; [ "$n" -eq 72 ] || { echo "expected 72 entries"; exit 1; }
+          if [ -d "artifacts/$V/flags" ]; then
+            mkdir -p "entries/$V/flags"; cp artifacts/"$V"/flags/*.json "entries/$V/flags/"
+            f=$(ls "entries/$V/flags"/*.json | wc -l); echo "$f flag catalogues"
+            [ "$f" -eq 72 ] || { echo "expected 72 flag catalogues"; exit 1; }
+          fi
           python3 generator/generate.py index "entries/$V"
       - name: Sign (artifact attestation)
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: 'entries/${{ needs.plan.outputs.version }}/*.json'
+          subject-path: |
+            entries/${{ needs.plan.outputs.version }}/*.json
+            entries/${{ needs.plan.outputs.version }}/flags/*.json
       - name: Commit
         run: |
           git config user.name 'github-actions[bot]'

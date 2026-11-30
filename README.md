@@ -25,8 +25,15 @@ It's part of an experiment in certifying agent-written code. Details are in the 
 The workflow `.github/workflows/generate.yml`:
 1. runs daily (or by hand for a given version);
 2. builds 72 entries per version: interactive and `-p` × OAuth and API key × opus, sonnet and haiku, for Linux and macOS (bash, zsh) and Windows (Git Bash; PowerShell as the primary shell). The CPU architecture doesn't change the request (darwin-x64 and darwin-arm64 give identical entries);
-3. writes `index.json` with each entry's SHA-256;
-4. signs every file with a **GitHub artifact attestation** (Sigstore, `actions/attest-build-provenance`).
+3. builds the flag catalogues (below);
+4. writes `index.json` with each entry's (and flag catalogue's) SHA-256;
+5. signs every file with a **GitHub artifact attestation** (Sigstore, `actions/attest-build-provenance`).
+
+## Account feature flags (`flag_sets/`, `entries/<version>/flags/`)
+Claude Code picks some of its text by account feature flags, so a real session differs from the flag-free entry in a few places.
+- `flag_sets/<version>.json` lists the **minimal flag sets** that change the text (flag names and values only). They are found offline from real accounts' flag snapshots by group testing (`generator/flags.py attribute`); the snapshots themselves are never published.
+- For every entry, CI captures each flag set alone (same offline setup) and writes `entries/<version>/flags/<entry>`: each changed span's **position in the entry's template**, its line hashes, and the flags that produce it. It names the entry's SHA-256, and `index.json` lists its own, so it is signed with the entries.
+- A verifier accepts a span as flag text only if it equals a fragment **at exactly that position**, and still shows it, collapsed and labeled by flag. A version without its own flag sets uses the newest older file: a stale set only means fewer spans are recognised.
 
 ## Checking an entry yourself
 ```sh
@@ -38,7 +45,7 @@ python3 generator/generate.py entry --out /tmp/regen --auth oauth --shell zsh --
 ```
 
 ## What it does not cover (yet)
-- **Account feature flags:** text that depends on a user's account or plan isn't in the entries yet. A verifier shows it for review. The plan is a per-flag catalogue built the same offline way.
+- **Plan-dependent text** (e.g. the Agent tool's guidance for a subscription plan) is not catalogued yet; a verifier shows it for review.
 - **Other CLAUDE.md files:** only a root `CLAUDE.md` is modelled; `.claude/CLAUDE.md`, nested and parent-directory files are not.
 - **Shell versions on macOS:** entries use the system `/bin/bash` (3.2) and `/bin/zsh`. Homebrew bash changes the Bash tool's description.
 - **Windows without Git Bash** (`Shell: PowerShell`, the PowerShell tool only): no entries, since the runners always have Git for Windows. Such sessions get no reference, so everything is shown.

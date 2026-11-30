@@ -1,0 +1,109 @@
+{
+ "claude_code": "2.1.332",
+ "flag_sets": [
+  {
+   "tengu_ancient_backus": true
+  },
+  {
+   "tengu_birch_kettle": true
+  },
+  {
+   "tengu_cedar_lantern": false
+  },
+  {
+   "tengu_copper_gazette": true,
+   "tengu_kairos_push_notifications": true
+  },
+  {
+   "tengu_deferred_stub_tool": false
+  },
+  {
+   "tengu_flint_harbor_share": true,
+   "tengu_shiny_stardust": true
+  },
+  {
+   "tengu_fuzzy_teapot": true,
+   "tengu_glowing_lark": true
+  },
+  {
+   "tengu_golden_thunder": true,
+   "tengu_gorse_plover": true,
+   "tengu_tool_pear": true
+  },
+  {
+   "tengu_gorse_fathom": true,
+   "tengu_moth_copse": true,
+   "tengu_salt_marsh": true,
+   "tengu_sunny_dewdrop": true
+  },
+  {
+   "tengu_gorse_fathom": true,
+   "tengu_moth_copse": true
+  },
+  {
+   "tengu_harbor_kite": false
+  },
+  {
+   "tengu_joyful_otter": true
+  },
+  {
+   "tengu_kairos_cron": false
+  },
+  {
+   "tengu_kairos_push_notifications": true
+  },
+  {
+   "tengu_keybinding_customization_release": false
+  },
+  {
+   "tengu_lapis_anchor": "off"
+  },
+  {
+   "tengu_moth_copse": true
+  },
+  {
+   "tengu_plugin_hooks_modules": false
+  },
+  {
+   "tengu_prancy_pebble": true
+  },
+  {
+   "tengu_reflective_wolf": false
+  },
+  {
+   "tengu_review_bughunter_config": {
+    "agent_timeout_seconds": 600,
+    "cost_note": "$5-$25",
+    "duration_note": "~5-15 min",
+    "enabled": true,
+    "fleet_size": 5,
+    "max_duration_minutes": 10,
+    "total_wallclock_minutes": 22,
+    "typical_cost_usd": 20
+   }
+  },
+  {
+   "tengu_scratch": true
+  },
+  {
+   "tengu_snappy_pelican": true
+  },
+  {
+   "tengu_sorrel_avocet": true
+  },
+  {
+   "tengu_tab_read_sep": true
+  },
+  {
+   "tengu_tool_pear": true
+  },
+  {
+   "tengu_virtual_pancake": true
+  },
+  {
+   "tengu_workflows_enabled": false
+  }
+ ],
+ "from_key": "darwin-oauth-zsh-haiku-print.json",
+ "schema": 1
+}

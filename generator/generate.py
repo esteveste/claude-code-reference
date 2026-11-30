@@ -39,15 +39,16 @@ def fixture(root, name, with_claude_md):
     return os.path.realpath(repo), f['prompt']
 
 
-def capture(repo, home, mode, model, prompt, auth, shell):
+def capture(repo, home, mode, model, prompt, auth, shell, claude_json=None):
+    """claude_json: extra ~/.claude.json content, e.g. a seeded flag cache (flags.py); None for entries."""
     # macOS: the system shells, as a default Mac has them (the Bash tool's text depends on the bash
     # version, and CI runners put Homebrew's bash 5 first in PATH).
     # Windows: the key itself (Git Bash is auto-detected; 'powershell-primary' turns the PowerShell tool on).
     sh = shell if os.name == 'nt' else f'/bin/{shell}' if sys.platform == 'darwin' else (shutil.which(shell) or f'/bin/{shell}')
     if mode == 'print':
-        return H.capture(repo, home, model=model, prompt=prompt, auth=auth, shell=sh)[0]
+        return H.capture(repo, home, model=model, prompt=prompt, auth=auth, shell=sh, claude_json=claude_json)[0]
     H.fresh_home(home)
-    context.trusted_home(home, repo, api_key=context.DUMMY_APIKEY if auth == 'apikey' else None)
+    context.trusted_home(home, repo, api_key=context.DUMMY_APIKEY if auth == 'apikey' else None, extra=claude_json)
     return context.capture_interactive(repo, H.clean_env(home, auth, sh), prompt=prompt, model=model)[0]
 
 
@@ -195,8 +196,13 @@ def write_index(vdir):
         if n.endswith('.json') and n != 'index.json':
             b = open(os.path.join(vdir, n), 'rb').read()
             entries[n] = {'sha256': hashlib.sha256(b).hexdigest(), 'key': json.loads(b)['key']}
-    write_json(os.path.join(vdir, 'index.json'), {'schema': SCHEMA, 'entries': entries})
-    print(f'index: {len(entries)} entries in {vdir}')
+    idx = {'schema': SCHEMA, 'entries': entries}
+    fdir = os.path.join(vdir, 'flags')  # flag fragments per entry (flags.py catalogue), signed with the index
+    if os.path.isdir(fdir):
+        idx['flags'] = {n: {'sha256': hashlib.sha256(open(os.path.join(fdir, n), 'rb').read()).hexdigest()}
+                        for n in sorted(os.listdir(fdir)) if n in entries}
+    write_json(os.path.join(vdir, 'index.json'), idx)
+    print(f'index: {len(entries)} entries, {len(idx.get("flags", {}))} flag catalogues in {vdir}')
 
 
 def main():

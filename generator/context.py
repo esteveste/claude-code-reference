@@ -262,7 +262,7 @@ OFFLINE_PROXY = 'http://127.0.0.1:9'  # the discard port: nothing listens there
 DUMMY_OAUTH, DUMMY_APIKEY = 'sk-ant-oat01-reference-dummy', 'sk-ant-reference-dummy'
 
 
-def trusted_home(home, cwd, api_key=None):
+def trusted_home(home, cwd, api_key=None, extra=None):
     """~/.claude.json for a clean HOME in which the TUI starts without onboarding, trust or API-key
     prompts. The interactive TUI only uses an ANTHROPIC_API_KEY from the environment once it has been
     approved (`-p` uses it directly), so the dummy key is pre-approved (Claude Code stores its last 20
@@ -273,6 +273,7 @@ def trusted_home(home, cwd, api_key=None):
                         for p in {os.path.realpath(cwd), os.path.realpath(cwd).replace('\\', '/')}}}
     if api_key:
         cfg['customApiKeyResponses'] = {'approved': [api_key[-20:]], 'rejected': []}
+    cfg.update(extra or {})  # e.g. a seeded feature-flag cache (registry/flags.py)
     json.dump(cfg, open(os.path.join(home, '.claude.json'), 'w'))
 
 
@@ -462,20 +463,66 @@ def hash_template(tpl):
 
 def fill_slots(tpl, values):
     """Replace `<SLOT name>` lines by the lines the verifier computed for that slot (from the base
-    commit, or the session's own prompt), in the template's form (hashed or not)."""
+    commit, or the session's own prompt), in the template's form (hashed or not).
+    Also records, per location, `origin`: for each filled line the index of the template line it came
+    from (a slot's lines all map to the slot marker), so a span of the filled template can be named by
+    its position in the unfilled entry (flag fragments are stored that way)."""
     K = line_hash if tpl.get('hashed') else (lambda x: x)
     def fill(ls):
-        out = []
-        for l in ls:
+        out, origin = [], []
+        for u, l in enumerate(ls):
             if l.startswith('<SLOT '):
-                out += [K(norm(v, None)) for v in values.get(l[6:-1], [])]
+                vs = [K(norm(v, None)) for v in values.get(l[6:-1], [])]
+                out += vs; origin += [u] * len(vs)
             else:
-                out.append(l)
-        return out
-    return dict(tpl, locations={w: fill(ls) for w, ls in tpl['locations'].items()})
+                out.append(l); origin.append(u)
+        return out, origin
+    filled = {w: fill(ls) for w, ls in tpl['locations'].items()}
+    return dict(tpl, locations={w: f[0] for w, f in filled.items()}, origin={w: f[1] for w, f in filled.items()},
+                unfilled_len={w: len(ls) for w, ls in tpl['locations'].items()})
 
 
-def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
+def spans(ref_lines, got, origin=None, unfilled_len=None):
+    """The non-equal spans of `got` aligned against `ref_lines`: (tag, i1, i2, j1, j2, at), where
+    `at` = (u1, u2) is the span's position in the unfilled template (None if it cuts into a slot's
+    lines). Pure insertions and deletions are slid as far up as they can go (like git's diff
+    sliding), so the same change gets the same position whatever the surrounding text.
+    The generator (registry/flags.py) and the verifier both call this, so a flag fragment recorded by
+    the generator is found by the verifier at exactly the same position."""
+    origin = origin if origin is not None else list(range(len(ref_lines)))
+    n_u = unfilled_len if unfilled_len is not None else len(ref_lines)
+    out = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ref_lines, got, autojunk=False).get_opcodes():
+        if tag == 'equal': continue
+        if tag == 'insert':
+            while i1 > 0 and j1 > 0 and got[j1 - 1] == ref_lines[i1 - 1] and got[j2 - 1] == got[j1 - 1]:
+                i1 -= 1; i2 -= 1; j1 -= 1; j2 -= 1
+        elif tag == 'delete':
+            while i1 > 0 and j1 > 0 and got[j1 - 1] == ref_lines[i1 - 1] and ref_lines[i2 - 1] == ref_lines[i1 - 1]:
+                i1 -= 1; i2 -= 1; j1 -= 1; j2 -= 1
+        def pos(i):  # index in the unfilled template of the boundary before filled line i
+            if i >= len(origin): return n_u
+            if i > 0 and origin[i - 1] == origin[i]: return None  # inside one slot's lines
+            return origin[i]
+        u1, u2 = pos(i1), pos(i2)
+        out.append((tag, i1, i2, j1, j2, (u1, u2) if u1 is not None and u2 is not None else None))
+    return out
+
+
+def flag_index(frags):
+    """Lookup tables for a registry entry's flag fragments (one variant): spans by
+    (location, u1, u2, added line hashes) and tools by (name, whole-definition hash or None)."""
+    sp = {(f['where'], f['at'][0], f['at'][1], tuple(f['add'])): f['flags'] for f in frags.get('spans', [])}
+    tl = {(f['name'], f.get('whole')): f['flags'] for f in frags.get('tools', [])}
+    return sp, tl
+
+
+def flag_label(flags):
+    return ' + '.join(f'{k}={v if isinstance(v, (str, int, float, bool)) or v is None else "<" + type(v).__name__ + ">"}'
+                      for k, v in sorted(flags.items()))
+
+
+def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None, flags=None):
     """Compare the proven main-thread requests with the clean reference (or a stored template).
 
     The first request is matched *by position*: each location (system prompt, k-th user message,
@@ -483,10 +530,13 @@ def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
     counts as reproduced where Claude Code puts it. Later requests add conversation turns the
     reference can't have; their new context (reminders, hook output) is compared by membership.
     Works with plaintext templates and with hash-only (registry) templates.
+    flags: the registry entry's flag fragments for this variant (registry/flags.py). A span or tool that
+    equals a fragment *at its exact position* is not a finding: it goes to 'flagged', labeled with the
+    account flags that make Claude Code send it, and is always shown (collapsed).
     Returns {'added': [(where, [lines])], 'removed': [(where, [lines])], 'tools_added': [...], ...}."""
     prompt_lines = {norm(l, cwd) for p in prompts for l in p.splitlines()}
     out = {'added': [], 'removed': [], 'tools_added': [], 'tools_changed': [], 'tools_removed': [], 'environment': [],
-           'reference': bool(ref or tpl), 'matched': [], 'tools_matched': []}
+           'reference': bool(ref or tpl), 'matched': [], 'tools_matched': [], 'flagged': []}
     if not (ref or tpl):
         # No reference: nothing in the context can be attributed to Claude Code, so show it all.
         seen = set()
@@ -499,7 +549,18 @@ def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
     hashed = tpl.get('hashed')
     K = (lambda x: x if is_marker(x) else line_hash(x)) if hashed else (lambda x: x)
     tlocs, ttools = tpl['locations'], tpl['tools']
-    shown = set()
+    fspans, ftools = flag_index(flags or {})
+    shown, flagged_seen = set(), {}
+
+    def flagged(what, label, lines, removed=0):
+        # One item per fragment: the same text in later requests' system prompts is not listed again.
+        m = re.match(r'^(.*) \(request (\d+)\)$', what)
+        base, req = (m.group(1), int(m.group(2))) if m else (what, None)
+        key = (base, label, tuple(lines), removed)
+        if key not in flagged_seen:
+            flagged_seen[key] = {'where': base, 'flags': label, 'lines': lines, 'removed': removed, 'requests': []}
+            out['flagged'].append(flagged_seen[key])
+        if req is not None: flagged_seen[key]['requests'].append(req)
 
     def ref_text(lines):
         lines = [l for l in lines if not is_marker(l) and l.strip()]
@@ -519,10 +580,17 @@ def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
     def align(where, label, raw, record_removed):
         ref_lines = tlocs.get(where, [])
         got = [K(norm(l, cwd)) for l in raw]
-        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ref_lines, got, autojunk=False).get_opcodes():
-            if tag == 'equal' and record_removed:  # what the reference accepted (first request only)
-                kept = [l for l in raw[j1:j2] if l != BLOCK and l.strip()]
+        if record_removed:  # what the reference accepted (first request only)
+            for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ref_lines, got, autojunk=False).get_opcodes():
+                kept = [l for l in raw[j1:j2] if l != BLOCK and l.strip()] if tag == 'equal' else []
                 if kept: out['matched'].append((label, kept))
+        for tag, i1, i2, j1, j2, at in spans(ref_lines, got, tpl.get('origin', {}).get(where),
+                                             tpl.get('unfilled_len', {}).get(where)):
+            hit = at is not None and fspans.get((where, at[0], at[1], tuple(got[j1:j2])))
+            if hit:
+                flagged(label, flag_label(hit), [l for l in raw[j1:j2] if l != BLOCK and l.strip()],
+                        len([l for l in ref_lines[i1:i2] if not is_marker(l)]))
+                continue
             if tag in ('insert', 'replace'):
                 add(label, raw[j1:j2])
             if tag in ('delete', 'replace') and record_removed:
@@ -550,7 +618,11 @@ def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
         for t in r.get('tools', []):
             name = t.get('name')
             whole = norm(json.dumps(t, sort_keys=True), cwd)
-            if name not in ttools:
+            hit = ftools.get((name, K(whole)))
+            if hit:
+                if k == 0: flagged(f'tool {name}', flag_label(hit), [f'(tool {"added" if name not in ttools else "changed"}: '
+                                                                     f'{(t.get("description") or "").splitlines()[:1]})'])
+            elif name not in ttools:
                 if name not in [x[0] for x in out['tools_added']]:
                     out['tools_added'].append((name, (t.get('description') or '')[:2000]))
             elif K(whole) == ttools[name]['whole']:
@@ -568,7 +640,10 @@ def review(main_reqs, ref, cwd, ref_cwd, prompts, tpl=None):
                 if diff: out['tools_changed'].append((name, diff))
         if k == 0:
             names = {t.get('name') for t in r.get('tools', [])}
-            out['tools_removed'] = sorted(n for n in ttools if n not in names)
+            out['tools_removed'] = []
+            for n in sorted(n for n in ttools if n not in names):
+                if (n, None) in ftools: flagged(f'tool {n}', flag_label(ftools[(n, None)]), ['(tool removed)'])
+                else: out['tools_removed'].append(n)
     return out
 
 
