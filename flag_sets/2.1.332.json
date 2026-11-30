@@ -59,6 +59,9 @@
    "tengu_lapis_anchor": "off"
   },
   {
+   "tengu_lapis_anchor_user_turn": false
+  },
+  {
    "tengu_moth_copse": true
   },
   {
@@ -86,10 +89,16 @@
    "tengu_scratch": true
   },
   {
+   "tengu_shiny_stardust": true
+  },
+  {
    "tengu_snappy_pelican": true
   },
   {
    "tengu_sorrel_avocet": true
+  },
+  {
+   "tengu_sunny_dewdrop": true
   },
   {
    "tengu_tab_read_sep": true
