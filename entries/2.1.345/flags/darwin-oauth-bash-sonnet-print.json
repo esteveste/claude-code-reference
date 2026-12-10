@@ -1,0 +1,888 @@
+{
+ "entry": "darwin-oauth-bash-sonnet-print.json",
+ "entry_sha256": "1fdb834cbc48a54e6cc7720383b63f8c51ca435fac7c71fde755e9a6edba58a2",
+ "flags": {
+  "tengu_ancient_backus": true,
+  "tengu_birch_kettle": true,
+  "tengu_cedar_lantern": false,
+  "tengu_copper_gazette": true,
+  "tengu_deferred_stub_tool": false,
+  "tengu_flint_harbor_share": true,
+  "tengu_fuzzy_teapot": true,
+  "tengu_glowing_lark": true,
+  "tengu_golden_thunder": true,
+  "tengu_gorse_fathom": true,
+  "tengu_gorse_plover": true,
+  "tengu_harbor_kite": false,
+  "tengu_joyful_otter": true,
+  "tengu_kairos_cron": false,
+  "tengu_kairos_push_notifications": true,
+  "tengu_keybinding_customization_release": false,
+  "tengu_moth_copse": true,
+  "tengu_plugin_hooks_modules": false,
+  "tengu_prancy_pebble": true,
+  "tengu_reflective_wolf": false,
+  "tengu_review_bughunter_config": {
+   "sha256": "dddcea0ebb41bbc2475ae8cbb40c809a058ccbb61625275dfa5e7dd79fe4c477",
+   "type": "dict"
+  },
+  "tengu_salt_marsh": true,
+  "tengu_scratch": true,
+  "tengu_shiny_stardust": true,
+  "tengu_snappy_pelican": true,
+  "tengu_sorrel_avocet": true,
+  "tengu_sunny_dewdrop": true,
+  "tengu_tab_read_sep": true,
+  "tengu_tool_pear": true,
+  "tengu_virtual_pancake": true,
+  "tengu_workflows_enabled": false
+ },
+ "key": {
+  "alias": "sonnet",
+  "auth": "oauth",
+  "claude_code": "2.1.345",
+  "mode": "print",
+  "model": "claude-sonnet-5-5",
+  "platform": "darwin",
+  "shell": "bash"
+ },
+ "schema": 1,
+ "unplaceable": {
+  "claude_md": 0,
+  "none": 0
+ },
+ "variants": {
+  "claude_md": {
+   "spans": [
+    {
+     "add": [],
+     "at": [
+      14,
+      17
+     ],
+     "flags": {
+      "tengu_kairos_cron": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "7f0366b11df77913bc631e42a03643ed"
+     ],
+     "at": [
+      20,
+      20
+     ],
+     "flags": {
+      "tengu_fuzzy_teapot": true,
+      "tengu_glowing_lark": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "89d2bd293d1ad9f5345bce4428a7d873",
+      "9bfbb6062b48790018f74c7694011239"
+     ],
+     "at": [
+      22,
+      22
+     ],
+     "flags": {
+      "tengu_copper_gazette": true,
+      "tengu_kairos_push_notifications": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "9bfbb6062b48790018f74c7694011239"
+     ],
+     "at": [
+      22,
+      22
+     ],
+     "flags": {
+      "tengu_kairos_push_notifications": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "d375537922c04ebab45a7e9a41f18f8a"
+     ],
+     "at": [
+      23,
+      23
+     ],
+     "flags": {
+      "tengu_flint_harbor_share": true,
+      "tengu_shiny_stardust": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "2e2d5c5649b718b542fae80e72768b9c"
+     ],
+     "at": [
+      27,
+      27
+     ],
+     "flags": {
+      "tengu_flint_harbor_share": true,
+      "tengu_shiny_stardust": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "d628910f288d208624f6d2ea3522ca0a"
+     ],
+     "at": [
+      39,
+      39
+     ],
+     "flags": {
+      "tengu_sorrel_avocet": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [],
+     "at": [
+      41,
+      42
+     ],
+     "flags": {
+      "tengu_keybinding_customization_release": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "44e5b4fb0303ee36cc550275ef3194d4"
+     ],
+     "at": [
+      42,
+      43
+     ],
+     "flags": {
+      "tengu_review_bughunter_config": {
+       "sha256": "dddcea0ebb41bbc2475ae8cbb40c809a058ccbb61625275dfa5e7dd79fe4c477",
+       "type": "dict"
+      }
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "f1ed1d43de0038cff5e7d545470fc351"
+     ],
+     "at": [
+      45,
+      45
+     ],
+     "flags": {
+      "tengu_ancient_backus": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [],
+     "at": [
+      45,
+      46
+     ],
+     "flags": {
+      "tengu_kairos_cron": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "d552298a32e263ee21fb1a820be45896",
+      "1b4e66336e1452d9f8248e9bb88c5c97",
+      "545302650be4aae0771c41f174879d55"
+     ],
+     "at": [
+      50,
+      50
+     ],
+     "flags": {
+      "tengu_birch_kettle": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [],
+     "at": [
+      50,
+      51
+     ],
+     "flags": {
+      "tengu_workflows_enabled": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [],
+     "at": [
+      52,
+      53
+     ],
+     "flags": {
+      "tengu_plugin_hooks_modules": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "de92accb4049a242bcb916f8b06b411f"
+     ],
+     "at": [
+      8,
+      8
+     ],
+     "flags": {
+      "tengu_scratch": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "1c6916a5997f1ad414358e85d472a4aa"
+     ],
+     "at": [
+      14,
+      14
+     ],
+     "flags": {
+      "tengu_virtual_pancake": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "e3b0c44298fc1c149afbf4c8996fb924",
+      "90ca9026ba395caa25e5dcb0ea8666a9"
+     ],
+     "at": [
+      20,
+      20
+     ],
+     "flags": {
+      "tengu_prancy_pebble": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "ca3eee531e13e5c67aa950572fa6ff36"
+     ],
+     "at": [
+      39,
+      40
+     ],
+     "flags": {
+      "tengu_gorse_fathom": true,
+      "tengu_moth_copse": true,
+      "tengu_salt_marsh": true,
+      "tengu_sunny_dewdrop": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [],
+     "at": [
+      42,
+      44
+     ],
+     "flags": {
+      "tengu_moth_copse": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "ecca6e37f169fd406b0c04e0af11143f"
+     ],
+     "at": [
+      43,
+      44
+     ],
+     "flags": {
+      "tengu_gorse_fathom": true,
+      "tengu_moth_copse": true,
+      "tengu_salt_marsh": true,
+      "tengu_sunny_dewdrop": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "65fb711296b337d6c8337fd7b0c1e0c1"
+     ],
+     "at": [
+      43,
+      44
+     ],
+     "flags": {
+      "tengu_gorse_fathom": true,
+      "tengu_moth_copse": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "01450b402f030a3dfc30c3dd2c967792"
+     ],
+     "at": [
+      45,
+      46
+     ],
+     "flags": {
+      "tengu_gorse_fathom": true,
+      "tengu_moth_copse": true,
+      "tengu_salt_marsh": true,
+      "tengu_sunny_dewdrop": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "e1e809f1fb042b367ebcfa4e014c8b82"
+     ],
+     "at": [
+      45,
+      46
+     ],
+     "flags": {
+      "tengu_sunny_dewdrop": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "607f703fb7cc8659aefcac43287822b0"
+     ],
+     "at": [
+      51,
+      51
+     ],
+     "flags": {
+      "tengu_joyful_otter": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [],
+     "at": [
+      54,
+      56
+     ],
+     "flags": {
+      "tengu_cedar_lantern": false
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [],
+     "at": [
+      27,
+      35
+     ],
+     "flags": {
+      "tengu_reflective_wolf": false
+     },
+     "where": "user message 0"
+    }
+   ],
+   "tools": [
+    {
+     "flags": {
+      "tengu_snappy_pelican": true
+     },
+     "name": "Agent",
+     "whole": "2742cee90e094cb6de44d4c50e0e317b"
+    },
+    {
+     "flags": {
+      "tengu_reflective_wolf": false
+     },
+     "name": "Bash",
+     "whole": "fd3df3592ea0381530239ee649529348"
+    },
+    {
+     "flags": {
+      "tengu_golden_thunder": true,
+      "tengu_gorse_plover": true,
+      "tengu_tool_pear": true
+     },
+     "name": "Bash",
+     "whole": "128d29e20c9094ff4b5dace04811fdfd"
+    },
+    {
+     "flags": {
+      "tengu_deferred_stub_tool": false
+     },
+     "name": "DeferredToolPlaceholder",
+     "whole": null
+    },
+    {
+     "flags": {
+      "tengu_tab_read_sep": true
+     },
+     "name": "Edit",
+     "whole": "594bba09adfd47983550c21989078bcd"
+    },
+    {
+     "flags": {
+      "tengu_harbor_kite": false
+     },
+     "name": "ListAgents",
+     "whole": null
+    },
+    {
+     "flags": {
+      "tengu_tab_read_sep": true
+     },
+     "name": "Read",
+     "whole": "ee302cd33dd0ec62064a36e893f32229"
+    },
+    {
+     "flags": {
+      "tengu_flint_harbor_share": true,
+      "tengu_shiny_stardust": true
+     },
+     "name": "ReportFindings",
+     "whole": null
+    },
+    {
+     "flags": {
+      "tengu_flint_harbor_share": true,
+      "tengu_shiny_stardust": true
+     },
+     "name": "Workflow",
+     "whole": null
+    }
+   ]
+  },
+  "none": {
+   "spans": [
+    {
+     "add": [],
+     "at": [
+      14,
+      17
+     ],
+     "flags": {
+      "tengu_kairos_cron": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "7f0366b11df77913bc631e42a03643ed"
+     ],
+     "at": [
+      20,
+      20
+     ],
+     "flags": {
+      "tengu_fuzzy_teapot": true,
+      "tengu_glowing_lark": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "89d2bd293d1ad9f5345bce4428a7d873",
+      "9bfbb6062b48790018f74c7694011239"
+     ],
+     "at": [
+      22,
+      22
+     ],
+     "flags": {
+      "tengu_copper_gazette": true,
+      "tengu_kairos_push_notifications": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "9bfbb6062b48790018f74c7694011239"
+     ],
+     "at": [
+      22,
+      22
+     ],
+     "flags": {
+      "tengu_kairos_push_notifications": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "d375537922c04ebab45a7e9a41f18f8a"
+     ],
+     "at": [
+      23,
+      23
+     ],
+     "flags": {
+      "tengu_flint_harbor_share": true,
+      "tengu_shiny_stardust": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "2e2d5c5649b718b542fae80e72768b9c"
+     ],
+     "at": [
+      27,
+      27
+     ],
+     "flags": {
+      "tengu_flint_harbor_share": true,
+      "tengu_shiny_stardust": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "d628910f288d208624f6d2ea3522ca0a"
+     ],
+     "at": [
+      39,
+      39
+     ],
+     "flags": {
+      "tengu_sorrel_avocet": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [],
+     "at": [
+      41,
+      42
+     ],
+     "flags": {
+      "tengu_keybinding_customization_release": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "44e5b4fb0303ee36cc550275ef3194d4"
+     ],
+     "at": [
+      42,
+      43
+     ],
+     "flags": {
+      "tengu_review_bughunter_config": {
+       "sha256": "dddcea0ebb41bbc2475ae8cbb40c809a058ccbb61625275dfa5e7dd79fe4c477",
+       "type": "dict"
+      }
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "f1ed1d43de0038cff5e7d545470fc351"
+     ],
+     "at": [
+      45,
+      45
+     ],
+     "flags": {
+      "tengu_ancient_backus": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [],
+     "at": [
+      45,
+      46
+     ],
+     "flags": {
+      "tengu_kairos_cron": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "d552298a32e263ee21fb1a820be45896",
+      "1b4e66336e1452d9f8248e9bb88c5c97",
+      "545302650be4aae0771c41f174879d55"
+     ],
+     "at": [
+      50,
+      50
+     ],
+     "flags": {
+      "tengu_birch_kettle": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [],
+     "at": [
+      50,
+      51
+     ],
+     "flags": {
+      "tengu_workflows_enabled": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [],
+     "at": [
+      52,
+      53
+     ],
+     "flags": {
+      "tengu_plugin_hooks_modules": false
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "de92accb4049a242bcb916f8b06b411f"
+     ],
+     "at": [
+      8,
+      8
+     ],
+     "flags": {
+      "tengu_scratch": true
+     },
+     "where": "system message 0"
+    },
+    {
+     "add": [
+      "1c6916a5997f1ad414358e85d472a4aa"
+     ],
+     "at": [
+      14,
+      14
+     ],
+     "flags": {
+      "tengu_virtual_pancake": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "e3b0c44298fc1c149afbf4c8996fb924",
+      "90ca9026ba395caa25e5dcb0ea8666a9"
+     ],
+     "at": [
+      20,
+      20
+     ],
+     "flags": {
+      "tengu_prancy_pebble": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "ca3eee531e13e5c67aa950572fa6ff36"
+     ],
+     "at": [
+      39,
+      40
+     ],
+     "flags": {
+      "tengu_gorse_fathom": true,
+      "tengu_moth_copse": true,
+      "tengu_salt_marsh": true,
+      "tengu_sunny_dewdrop": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [],
+     "at": [
+      42,
+      44
+     ],
+     "flags": {
+      "tengu_moth_copse": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "ecca6e37f169fd406b0c04e0af11143f"
+     ],
+     "at": [
+      43,
+      44
+     ],
+     "flags": {
+      "tengu_gorse_fathom": true,
+      "tengu_moth_copse": true,
+      "tengu_salt_marsh": true,
+      "tengu_sunny_dewdrop": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "65fb711296b337d6c8337fd7b0c1e0c1"
+     ],
+     "at": [
+      43,
+      44
+     ],
+     "flags": {
+      "tengu_gorse_fathom": true,
+      "tengu_moth_copse": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "01450b402f030a3dfc30c3dd2c967792"
+     ],
+     "at": [
+      45,
+      46
+     ],
+     "flags": {
+      "tengu_gorse_fathom": true,
+      "tengu_moth_copse": true,
+      "tengu_salt_marsh": true,
+      "tengu_sunny_dewdrop": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "e1e809f1fb042b367ebcfa4e014c8b82"
+     ],
+     "at": [
+      45,
+      46
+     ],
+     "flags": {
+      "tengu_sunny_dewdrop": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [
+      "607f703fb7cc8659aefcac43287822b0"
+     ],
+     "at": [
+      51,
+      51
+     ],
+     "flags": {
+      "tengu_joyful_otter": true
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [],
+     "at": [
+      54,
+      56
+     ],
+     "flags": {
+      "tengu_cedar_lantern": false
+     },
+     "where": "system prompt"
+    },
+    {
+     "add": [],
+     "at": [
+      19,
+      27
+     ],
+     "flags": {
+      "tengu_reflective_wolf": false
+     },
+     "where": "user message 0"
+    }
+   ],
+   "tools": [
+    {
+     "flags": {
+      "tengu_snappy_pelican": true
+     },
+     "name": "Agent",
+     "whole": "2742cee90e094cb6de44d4c50e0e317b"
+    },
+    {
+     "flags": {
+      "tengu_reflective_wolf": false
+     },
+     "name": "Bash",
+     "whole": "fd3df3592ea0381530239ee649529348"
+    },
+    {
+     "flags": {
+      "tengu_golden_thunder": true,
+      "tengu_gorse_plover": true,
+      "tengu_tool_pear": true
+     },
+     "name": "Bash",
+     "whole": "128d29e20c9094ff4b5dace04811fdfd"
+    },
+    {
+     "flags": {
+      "tengu_deferred_stub_tool": false
+     },
+     "name": "DeferredToolPlaceholder",
+     "whole": null
+    },
+    {
+     "flags": {
+      "tengu_tab_read_sep": true
+     },
+     "name": "Edit",
+     "whole": "594bba09adfd47983550c21989078bcd"
+    },
+    {
+     "flags": {
+      "tengu_harbor_kite": false
+     },
+     "name": "ListAgents",
+     "whole": null
+    },
+    {
+     "flags": {
+      "tengu_tab_read_sep": true
+     },
+     "name": "Read",
+     "whole": "ee302cd33dd0ec62064a36e893f32229"
+    },
+    {
+     "flags": {
+      "tengu_flint_harbor_share": true,
+      "tengu_shiny_stardust": true
+     },
+     "name": "ReportFindings",
+     "whole": null
+    },
+    {
+     "flags": {
+      "tengu_flint_harbor_share": true,
+      "tengu_shiny_stardust": true
+     },
+     "name": "Workflow",
+     "whole": null
+    }
+   ]
+  }
+ }
+}
