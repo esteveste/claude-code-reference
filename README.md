@@ -23,7 +23,7 @@ It's part of an experiment in certifying agent-written code. Details are in the 
 - Interactive sessions are captured by driving the TUI through a pty (ConPTY via `pywinpty` on Windows).
 
 The workflow `.github/workflows/generate.yml`:
-1. runs daily (or by hand for a given version);
+1. runs daily and builds every version an npm dist-tag points to (`stable`, `latest` and `next`; auto-updating installs follow `next`) that has no entries yet, or one version by hand;
 2. builds 72 entries per version: interactive and `-p` × OAuth and API key × opus, sonnet and haiku, for Linux and macOS (bash, zsh) and Windows (Git Bash; PowerShell as the primary shell). The CPU architecture doesn't change the request (darwin-x64 and darwin-arm64 give identical entries);
 3. builds the flag catalogues (below);
 4. writes `index.json` with each entry's (and flag catalogue's) SHA-256;

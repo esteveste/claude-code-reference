@@ -1,4 +1,5 @@
-# Builds the reference entries for one Claude Code version and publishes them with a signed
+# Builds the reference entries for the Claude Code versions users run (npm dist-tags stable, latest
+# and next; auto-updating installs follow next) and publishes them with a signed
 # (Sigstore) GitHub artifact attestation. No secrets: Claude Code runs with a dummy token against a
 # local fake API, so nothing reaches Anthropic and no account is involved.
 name: generate
@@ -6,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Claude Code version (empty: the latest on npm)'
+        description: 'Claude Code version to (re)build (empty: npm dist-tags stable, latest and next that have no entries yet)'
         required: false
       dry_run:
         description: 'Build and upload entries, but do not sign or commit them'
@@ -24,9 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: read }
     outputs:
-      version: ${{ steps.v.outputs.version }}
-      integrity: ${{ steps.v.outputs.integrity }}
-      skip: ${{ steps.v.outputs.skip }}
+      versions: ${{ steps.v.outputs.versions }}
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -34,18 +33,28 @@ jobs:
         env:
           WANT: ${{ inputs.version }}
         run: |
-          v="${WANT:-$(npm view @anthropic-ai/claude-code version)}"
-          echo "$v" | grep -Eq '^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,6}$' || { echo "unexpected version: $v"; exit 1; }
-          echo "version=$v" >> "$GITHUB_OUTPUT"
-          echo "integrity=$(npm view "@anthropic-ai/claude-code@$v" dist.integrity)" >> "$GITHUB_OUTPUT"
-          if [ -f "entries/$v/index.json" ] && [ -z "$WANT" ]; then echo "skip=true"; else echo "skip=false"; fi >> "$GITHUB_OUTPUT"
+          if [ -n "$WANT" ]; then vs="$WANT"; else
+            npm view @anthropic-ai/claude-code dist-tags --json > tags.json
+            cat tags.json
+            vs=$(python3 -c 'import json; d=json.load(open("tags.json")); print(" ".join(sorted({d[t] for t in ("stable", "latest", "next") if t in d})))')
+          fi
+          todo=()
+          for v in $vs; do
+            echo "$v" | grep -Eq '^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,6}$' || { echo "unexpected version: $v"; exit 1; }
+            if [ -z "$WANT" ] && [ -f "entries/$v/index.json" ]; then echo "$v: already built"; continue; fi
+            todo+=("$v")
+          done
+          json=$(python3 -c 'import json, sys; print(json.dumps(sys.argv[1:]))' "${todo[@]}")
+          echo "to build: $json"
+          echo "versions=$json" >> "$GITHUB_OUTPUT"
 
   generate:
     needs: plan
-    if: needs.plan.outputs.skip != 'true'
+    if: needs.plan.outputs.versions != '[]'
     strategy:
       fail-fast: false
       matrix:
+        version: ${{ fromJSON(needs.plan.outputs.versions) }}
         os: [ubuntu-latest, macos-latest, windows-latest]
         mode: [print, interactive]
         auth: [oauth, apikey]
@@ -53,7 +62,7 @@ jobs:
     permissions: { contents: read }
     timeout-minutes: 90
     env:
-      V: ${{ needs.plan.outputs.version }}
+      V: ${{ matrix.version }}
     defaults:
       run: { shell: bash }   # Git Bash on Windows
     steps:
@@ -75,9 +84,9 @@ jobs:
           claude --version
       - name: Generate entries
         env:
-          CCREG_NPM_INTEGRITY: ${{ needs.plan.outputs.integrity }}
           CCREG_GENERATOR: ${{ github.repository }}@${{ github.sha }}
         run: |
+          export CCREG_NPM_INTEGRITY="$(npm view "@anthropic-ai/claude-code@$V" dist.integrity)"
           python generator/generate.py matrix --out out --version "$V" \
             --modes "${{ matrix.mode }}" --auths "${{ matrix.auth }}" --no-index
       - name: Flag catalogues (account feature-flag fragments for the entries built above)
@@ -87,46 +96,55 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: entries-${{ matrix.os }}-${{ matrix.mode }}-${{ matrix.auth }}
+          name: entries-${{ matrix.version }}-${{ matrix.os }}-${{ matrix.mode }}-${{ matrix.auth }}
           path: out/
 
   publish:
     needs: [plan, generate]
-    if: ${{ !inputs.dry_run }}
+    if: ${{ !inputs.dry_run && needs.plan.outputs.versions != '[]' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
       attestations: write
     env:
-      V: ${{ needs.plan.outputs.version }}
+      VERSIONS: ${{ needs.plan.outputs.versions }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: artifacts, pattern: 'entries-*', merge-multiple: true }
-      - name: Collect entries and write the index
+      - name: Collect entries and write the indexes
+        id: collect
         run: |
-          mkdir -p "entries/$V"
-          cp artifacts/"$V"/*.json "entries/$V/"
-          n=$(ls "entries/$V"/*.json | grep -vc index.json)
-          # macOS and Linux: bash/zsh; Windows: Git Bash / PowerShell as primary. x 2 auths x 3 models x 2 modes
-          echo "$n entries"; [ "$n" -eq 72 ] || { echo "expected 72 entries"; exit 1; }
-          if [ -d "artifacts/$V/flags" ]; then
-            mkdir -p "entries/$V/flags"; cp artifacts/"$V"/flags/*.json "entries/$V/flags/"
-            f=$(ls "entries/$V/flags"/*.json | wc -l); echo "$f flag catalogues"
-            [ "$f" -eq 72 ] || { echo "expected 72 flag catalogues"; exit 1; }
-          fi
-          python3 generator/generate.py index "entries/$V"
+          vs=$(python3 -c 'import json, os; print(" ".join(json.loads(os.environ["VERSIONS"])))')
+          subjects=""
+          for V in $vs; do
+            mkdir -p "entries/$V"
+            cp artifacts/"$V"/*.json "entries/$V/"
+            n=$(ls "entries/$V"/*.json | grep -vc index.json)
+            # macOS and Linux: bash/zsh; Windows: Git Bash / PowerShell as primary. x 2 auths x 3 models x 2 modes
+            echo "$V: $n entries"; [ "$n" -eq 72 ] || { echo "expected 72 entries"; exit 1; }
+            if [ -d "artifacts/$V/flags" ]; then
+              mkdir -p "entries/$V/flags"; cp artifacts/"$V"/flags/*.json "entries/$V/flags/"
+              f=$(ls "entries/$V/flags"/*.json | wc -l); echo "$V: $f flag catalogues"
+              [ "$f" -eq 72 ] || { echo "expected 72 flag catalogues"; exit 1; }
+              subjects="$subjects"$'\n'"entries/$V/flags/*.json"
+            fi
+            python3 generator/generate.py index "entries/$V"
+            subjects="$subjects"$'\n'"entries/$V/*.json"
+          done
+          { echo 'subjects<<EOF'; echo "${subjects#$'\n'}"; echo EOF; } >> "$GITHUB_OUTPUT"
+          echo "list=$(echo $vs | sed 's/ /, /g')" >> "$GITHUB_OUTPUT"
       - name: Sign (artifact attestation)
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: |
-            entries/${{ needs.plan.outputs.version }}/*.json
-            entries/${{ needs.plan.outputs.version }}/flags/*.json
+          subject-path: ${{ steps.collect.outputs.subjects }}
       - name: Commit
+        env:
+          LIST: ${{ steps.collect.outputs.list }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "entries/$V"
-          git commit -q -m "Reference entries for Claude Code $V"
+          git add entries
+          git commit -q -m "Reference entries for Claude Code $LIST"
           git push
