@@ -1,0 +1,1087 @@
+{
+ "entries": {
+  "darwin-apikey-bash-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "c3da917fb41ed07a5afcbb0338eb4b94d9b47b9d4124cc958728b2adf020266e"
+  },
+  "darwin-apikey-bash-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "19be37c9c59908034e773db8654a505886d7c5c2aff5ed516fe93410def94199"
+  },
+  "darwin-apikey-bash-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "c7c09b416e6bab87ae6dea8a11a0a34f1ac6852079bf18f419720eb4efd7aba1"
+  },
+  "darwin-apikey-bash-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "8ee3820c27905fae576c8746208f62423dc6f5843132e61e00381b6e2a5b37c0"
+  },
+  "darwin-apikey-bash-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "94614c346a49006cb7a4a03ae3eb56683dc94db152ba541081395b6ea99fab11"
+  },
+  "darwin-apikey-bash-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "fb3e6f62279257e1ce6c399fe95d7e0abbb74d7125db0dc1279f8b8060155783"
+  },
+  "darwin-apikey-zsh-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "c7fa3861aa7593521add98181890fde54b33be719470f156e07ed5e2aba013f4"
+  },
+  "darwin-apikey-zsh-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "6b9a24e3e58a85b976ee8d5a0657701d8c8f8ba6b9938d3c9c28dbab33951b67"
+  },
+  "darwin-apikey-zsh-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "f0c154369a05bd04264c51bb0bc5032ee8f7b695c399af24730c1d4d0144eaaf"
+  },
+  "darwin-apikey-zsh-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "b35f2a7ff2a9ff1d7d0d9b0cdd72760c7f0d720416e7273c2d0bbd274a6bc3ae"
+  },
+  "darwin-apikey-zsh-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "bc3db911e3592839e9c69185324d9095dbbca246f76b88250ef2fbf2aa2a0068"
+  },
+  "darwin-apikey-zsh-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "ff5ceddff72872d5650303a7e7ed4ebb963b95000c5e36d24271661cb4e6d21c"
+  },
+  "darwin-oauth-bash-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "2d4c35e15d2eb5906a6d63cad92d04653fb5d4d7f8d9e1a2ef529af11ecd777d"
+  },
+  "darwin-oauth-bash-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "27957bc257dfce4e13bde8d0f83acb4af3fb4179ecdb7706f09af3943de12310"
+  },
+  "darwin-oauth-bash-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "482eb87b4382b4a635082f6f76f340f8c4ac1861c4ecb69aee7c49b0cdf6d1d2"
+  },
+  "darwin-oauth-bash-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "3f690b687770b5a8a5a04afb528b8a06853cf33beeb8722d8e45e0652ba6768b"
+  },
+  "darwin-oauth-bash-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "fd474b594e8214ebe94f40f8d5fcc802be4dc9ab8b2fc1a906a6496b3a1db90e"
+  },
+  "darwin-oauth-bash-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "darwin",
+    "shell": "bash"
+   },
+   "sha256": "b5244f7cb622b4719b70624a1b458297dc8d0a45ab40adafe229c4c71adeca69"
+  },
+  "darwin-oauth-zsh-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "7be94e825abb9675e0c3d3f913107ef9fbfcea65640ab8fea2a983356a823de9"
+  },
+  "darwin-oauth-zsh-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "372db9c0f5c6c19a2a6202045927ac4c3abe84aa7e5a80b3b041857f76424c3e"
+  },
+  "darwin-oauth-zsh-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "ea1d8d9ab0e795a7fe2119f8c096c5edb02855cac2b09290ea6598ebf59d52c7"
+  },
+  "darwin-oauth-zsh-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "2edeb164b44e7bf1c3f24c131572823667f01571ca3d8503c26c6d9940585d5d"
+  },
+  "darwin-oauth-zsh-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "db47303a88c17a80c1e38a9f816427861549d263309f0938c801a04b06732927"
+  },
+  "darwin-oauth-zsh-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "darwin",
+    "shell": "zsh"
+   },
+   "sha256": "22be1b7a930345108ea06038df11d4133410103ac00d68ac389332c489e7980c"
+  },
+  "linux-apikey-bash-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "2d1359e8be3a6b45b4db7f65181a63c2837ac0ca659c08aa6d9f05026491f453"
+  },
+  "linux-apikey-bash-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "31ab2a6694a3a792e24c120b7e54a7031c27d8e581daa6ee293adb5b7eb7e0f4"
+  },
+  "linux-apikey-bash-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "79aba5fd9456e3de47ffe462a0b1bb652faa54a3af7842d99726670c53fb1e3b"
+  },
+  "linux-apikey-bash-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "04336e4f5d6d2b378b1af3812ecf21a113fef3fa2e7cde3094cd6df05b888553"
+  },
+  "linux-apikey-bash-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "27689d12bd6ef763d3f7081bc905a7c7c6f7a7c8ecd6874cbd7f5bcde7f15937"
+  },
+  "linux-apikey-bash-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "922472f77ffe27ee71705c391e46e24913c0a30e65e873ab44b1e289c58fd684"
+  },
+  "linux-apikey-zsh-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "65a423be17c55421c5bfc949003701b2c900cbf6f196b6664f1ca193a4af07bc"
+  },
+  "linux-apikey-zsh-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "aca0d69fa4ab57423f0b76cc0e689375456dd81cc6023ecd5e144f5e10ae531f"
+  },
+  "linux-apikey-zsh-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "2b3285d5478f0b2b4f2063ba15a4a4e4becb02ef7543d764b392734afc0661e5"
+  },
+  "linux-apikey-zsh-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "dec31a79064e95f13ad11096f78ff8014ce262424e770bdafc799e10fbb1f0b8"
+  },
+  "linux-apikey-zsh-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "f327b27ca45fc12f04a4d4b7096facc9a4f6ace4a145699a7ba048ce8306d627"
+  },
+  "linux-apikey-zsh-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "194e6ded5aad9b8658c115b17ae37d86dcc86b77cc4b75598a85461815060e30"
+  },
+  "linux-oauth-bash-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "c82e2b265b6e5502e2f9dbdc099073ea54586d7146ebd353c66ce6805c4d8c0a"
+  },
+  "linux-oauth-bash-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "66c8fe68811b7395ac5f9310e51356693600bde1403c1616d0cab962164fb3cb"
+  },
+  "linux-oauth-bash-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "a3ffee07f71ac391b52d22161b7f0ef534402a32d6c85d2498a9d7db5dc33bb7"
+  },
+  "linux-oauth-bash-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "07d2c84597317ac6fc050280abf59d899c8e8a95138921ff20bbc73675603e2e"
+  },
+  "linux-oauth-bash-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "ad85a026e44c39ff9de0fed55ce29308e738e749e2be3e0295de8b72603e9e60"
+  },
+  "linux-oauth-bash-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "linux",
+    "shell": "bash"
+   },
+   "sha256": "78b9e80cd0602f0607ebf852eb0dc1a236c1afdaec545b1ef3d17ef53d8edb3f"
+  },
+  "linux-oauth-zsh-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "87583a2a120a17f1d55c244e3541e905df9927dd0ec1bc4af510fdc54a6b7928"
+  },
+  "linux-oauth-zsh-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "f24c126c5f96db3c72ace51ac8571f00ac2026a798cc427de5e2e6436a2bba23"
+  },
+  "linux-oauth-zsh-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "1a4d8a81727c6758b5cc33f6fb8600d2f12576da27b884414f99665dd05bafbb"
+  },
+  "linux-oauth-zsh-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "4d3359dbe8a1db9654981af66ba3579d8c1848ce41d6abcae55e78f6970642a9"
+  },
+  "linux-oauth-zsh-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "f4604277b3818100f464615811cb0071d8823c01fa3b4e586918af62245ea5ad"
+  },
+  "linux-oauth-zsh-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "linux",
+    "shell": "zsh"
+   },
+   "sha256": "a75ee2735dd597741ec8b0fd5c7c8481314a2b050416182a9d191cb272dd2e26"
+  },
+  "win32-apikey-bash-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "31c83da78d0c7a2d3ba4de842f1ea2b55eda95363bfaab583a99781ba886d782"
+  },
+  "win32-apikey-bash-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "114972b5119f430effc2bb85c2579d56ae4cde56367428976ba4a70ada5b258c"
+  },
+  "win32-apikey-bash-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "b496f9c63093e09d1288a3a1a9dfae648fc4b271ba03dc973c36b32f5fe1cdc3"
+  },
+  "win32-apikey-bash-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "18950c73426aae1e65c402e9fd06ef6fc9820ddfff5bc9162476b2a84340d519"
+  },
+  "win32-apikey-bash-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "bf5cfbafa5bd22ea4e707669d4288ac10b8f5659d1f460f67d4e28f8b662eec5"
+  },
+  "win32-apikey-bash-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "44fc7d52e49d0708451a1f62590dd227452842a68225591195448ab39c1362f8"
+  },
+  "win32-apikey-powershell-primary-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "d8d7c3616f58b98cf16c3bfde40983162b554811613fc97eabe67533391b97e7"
+  },
+  "win32-apikey-powershell-primary-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "5557502f5d7ef51ba01c3521dc096b95e48a53b3b24a3f6ee0a93954d80ec6e6"
+  },
+  "win32-apikey-powershell-primary-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "00f6a8aebda6978bb1a5fa53c1566c86d09a8612f181c258adb9d96b68cbae6f"
+  },
+  "win32-apikey-powershell-primary-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "7f2cc0f54e603faa4ee3add215aaf1ed6be98799e3541a70a890f65e693fd3e7"
+  },
+  "win32-apikey-powershell-primary-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "63839e937faa6aceef7de0c8e0ff0744eedb1f9078e719886cc5f8c7d13505de"
+  },
+  "win32-apikey-powershell-primary-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "apikey",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "bf09323f0572d096f871db8924858e87aa2e7925f6d0d817ded45cc8f1c4fa48"
+  },
+  "win32-oauth-bash-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "8e2fd03c03c5d2a557e06ba0aa4ef8b18cb067b41d1d4470c9ff8edb5acc1117"
+  },
+  "win32-oauth-bash-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "59194a4b8bd491853139084cb96300967e80f9d48db7307a61827c9abb315bfa"
+  },
+  "win32-oauth-bash-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "a8f5fefd710d75013434ba7429cda2cfbe1db5d4bf6960dbd8457280549065a7"
+  },
+  "win32-oauth-bash-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "f25269b320da9f97ffce7b8ef434254b9b55f0a20b131376b12152186f0a073b"
+  },
+  "win32-oauth-bash-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "6f94c449c99f4848d7602710a2039cf53f98a5d90a5e4ed61be725dd1af991b6"
+  },
+  "win32-oauth-bash-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "win32",
+    "shell": "bash"
+   },
+   "sha256": "68502eada66754f32e7dfa38f41282ed21d331ad1ac092d28bbb88d6043d77ba"
+  },
+  "win32-oauth-powershell-primary-haiku-interactive.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-haiku-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "b8ab3aed568f3b7205fa496d625c9f7f3d3a5c2cf7ba0a841f8c45aead11379b"
+  },
+  "win32-oauth-powershell-primary-haiku-print.json": {
+   "key": {
+    "alias": "haiku",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-haiku-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "a3c1991882af5e1619818885c8133e9fb56dbf78d80a82698ce7f2d7c1aead97"
+  },
+  "win32-oauth-powershell-primary-opus-interactive.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-opus-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "b6bad4621404501a0e4c312736e706c7e27842191a17c4dc452008519e4cb20d"
+  },
+  "win32-oauth-powershell-primary-opus-print.json": {
+   "key": {
+    "alias": "opus",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-opus-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "09f2c0dc7c0dc73b423d5f9dc3239550fcfb681dadc095eba2312fb8c1d1a8fc"
+  },
+  "win32-oauth-powershell-primary-sonnet-interactive.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "interactive",
+    "model": "claude-sonnet-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "91e04f0fc2ccb51d5b383e38e44ae390729d962f351e65306c200d90ae1bb8fe"
+  },
+  "win32-oauth-powershell-primary-sonnet-print.json": {
+   "key": {
+    "alias": "sonnet",
+    "auth": "oauth",
+    "claude_code": "2.1.351",
+    "mode": "print",
+    "model": "claude-sonnet-5-5",
+    "platform": "win32",
+    "shell": "powershell-primary"
+   },
+   "sha256": "b251eba416b204f8bff5f0a260577b520e7bc45c1a6f2708b6307270755e02a5"
+  }
+ },
+ "flags": {
+  "darwin-apikey-bash-haiku-interactive.json": {
+   "sha256": "ff56b1fbea4f705c45602dbbb6700846c86fa430b158f9a7e130e79cf4440b45"
+  },
+  "darwin-apikey-bash-haiku-print.json": {
+   "sha256": "ab3f7343ebf675f02b343faa0566f10ea83bb5a4733a5611d00a29b9c63aabd5"
+  },
+  "darwin-apikey-bash-opus-interactive.json": {
+   "sha256": "21ed3c9de418ab3afd3e659aef4f15fa0932dd1bae77ea490658d8c06dec1775"
+  },
+  "darwin-apikey-bash-opus-print.json": {
+   "sha256": "3ed971cbf20e18b79f10dc62211f35fb595144af71b92105c91d433228d0e975"
+  },
+  "darwin-apikey-bash-sonnet-interactive.json": {
+   "sha256": "aa31d41ebfa5342cce12c4bb1dace47a7dafd682d006909154bb4e456965528e"
+  },
+  "darwin-apikey-bash-sonnet-print.json": {
+   "sha256": "d01bc653174c87ef6911200906442788ca656d682b8358fa1ff19eacba1edd30"
+  },
+  "darwin-apikey-zsh-haiku-interactive.json": {
+   "sha256": "32479bc1aadfad70f2111afcf50f749323e1b8e9c3d79aad16e82460279f7988"
+  },
+  "darwin-apikey-zsh-haiku-print.json": {
+   "sha256": "e9b03d0c43c13a1abd4cf8aa58042f6c49a753611eb89b789ac437b771579f3c"
+  },
+  "darwin-apikey-zsh-opus-interactive.json": {
+   "sha256": "3e26a06c9c5555ffebbc3c2ad00e5f0ec342c4c6f6503e09712377a7023abd35"
+  },
+  "darwin-apikey-zsh-opus-print.json": {
+   "sha256": "9812d31b2997ac2c4d67e340d2fac66b46aed20bd3036a38038f4442d9e6a289"
+  },
+  "darwin-apikey-zsh-sonnet-interactive.json": {
+   "sha256": "2694e3b6be728b3bbc657a0ccd87ba32131966fab165ef7bdad19cc1903e282b"
+  },
+  "darwin-apikey-zsh-sonnet-print.json": {
+   "sha256": "48affa52ca4655a017f7a14a2424c9c7c4a6a832ed3a02402e0e65079f6cb22a"
+  },
+  "darwin-oauth-bash-haiku-interactive.json": {
+   "sha256": "a29292bbaf78b612c1e30c03701b584cbac1c09b9fc5282eed6d72d25bd33e4a"
+  },
+  "darwin-oauth-bash-haiku-print.json": {
+   "sha256": "adebc26c0c6592bf75b94ec4e7e716d3c72984a26751f6e961958c987d38152e"
+  },
+  "darwin-oauth-bash-opus-interactive.json": {
+   "sha256": "c4fc4b3f29ad1df4270d54ab30232dd4c27006355f0d6b62d3ee85b6cea4ceca"
+  },
+  "darwin-oauth-bash-opus-print.json": {
+   "sha256": "5d5356661056cc81c2163bf9546864b43588197d99e9587ac1cb077b0c0beb1a"
+  },
+  "darwin-oauth-bash-sonnet-interactive.json": {
+   "sha256": "39a2587b98606c1372f2a9746e384711593b11f31a79c1ee21056a8c09e8d9df"
+  },
+  "darwin-oauth-bash-sonnet-print.json": {
+   "sha256": "1a41790f005a6674ba9b8cab6b9cae86eb1879e5ca041bf8f6a760b37fcf2e17"
+  },
+  "darwin-oauth-zsh-haiku-interactive.json": {
+   "sha256": "6c48c9e48a1e692ee44d9a25a0e44b06a772c65d7a4da377b06300e6f6b57a86"
+  },
+  "darwin-oauth-zsh-haiku-print.json": {
+   "sha256": "ca91e9b05df6e218d31679a7ae387b2f57f61d97105e9ee0ee43ddf59badb287"
+  },
+  "darwin-oauth-zsh-opus-interactive.json": {
+   "sha256": "c3abe9a86ab11dc9353c8b059e1ab6f5219c14ac59b3f4a5e6ec5d3467e62e26"
+  },
+  "darwin-oauth-zsh-opus-print.json": {
+   "sha256": "9f1fb14a250439b7a0ce6d27fe72d12363a2fe9f37f745e0bf7d7ccefc4114cd"
+  },
+  "darwin-oauth-zsh-sonnet-interactive.json": {
+   "sha256": "0d44ef8e4c85bd3d340a7921a7314b41747dd0909290e8c4a7ee85a76cf637e0"
+  },
+  "darwin-oauth-zsh-sonnet-print.json": {
+   "sha256": "40d195cef39cb4309e03d9262e03872743cb270900650d49a985053ff62bd0f3"
+  },
+  "linux-apikey-bash-haiku-interactive.json": {
+   "sha256": "97ac24b34050077ee9dcf093571dc0e63686a3d7445731654fe2d6b7c8a73c6c"
+  },
+  "linux-apikey-bash-haiku-print.json": {
+   "sha256": "0ab49ea79df1c1104e69b9680e6cedd4eed3692a1d9af5bce57c33b47e15c00c"
+  },
+  "linux-apikey-bash-opus-interactive.json": {
+   "sha256": "51aec2fd6996b70568e23bb4837c0d8b4cef336628d256fa79ff1d2a3b7c08d2"
+  },
+  "linux-apikey-bash-opus-print.json": {
+   "sha256": "975822bb0899244190be2527beab6a39b0643f4a7fdfefc5ebd039ea7b586faa"
+  },
+  "linux-apikey-bash-sonnet-interactive.json": {
+   "sha256": "dbc03922c47ecad9b630fa7778c302b9be37b35765e01330ac14f39a389d088f"
+  },
+  "linux-apikey-bash-sonnet-print.json": {
+   "sha256": "0540e69dffbee4b878ee57ac0eb4140a62f6170af75e52fa4e31a06dc0f2bae8"
+  },
+  "linux-apikey-zsh-haiku-interactive.json": {
+   "sha256": "bb61a92b105810c20a86bbc2497389609eba02d0679579142639cfdd6133774d"
+  },
+  "linux-apikey-zsh-haiku-print.json": {
+   "sha256": "23bc183d3f8912bbbb757675343529baf7d96e52dafdbd958cd76840ad952e3f"
+  },
+  "linux-apikey-zsh-opus-interactive.json": {
+   "sha256": "8e2de16d748c71e6c45b0e462b9a742ed49076c0b15986ba6fece08478e0eafa"
+  },
+  "linux-apikey-zsh-opus-print.json": {
+   "sha256": "17af0df0300b99b50e4c65ee0852eb69a2cfbe11edc80d76adfe5f4d9e41143a"
+  },
+  "linux-apikey-zsh-sonnet-interactive.json": {
+   "sha256": "80ded6c41801b94a261c62bfc3b73e18bdbec61a281e90a35060d87309b16991"
+  },
+  "linux-apikey-zsh-sonnet-print.json": {
+   "sha256": "c332ef8bfc5c70de98481812d7a0db468541dbcc441d6e55ee4dee9209df1d03"
+  },
+  "linux-oauth-bash-haiku-interactive.json": {
+   "sha256": "7d92e7484b235bd57368b34d95f8811c561e77d03bd7d7b7edd1b7def545d9d1"
+  },
+  "linux-oauth-bash-haiku-print.json": {
+   "sha256": "23f4a172b650c44b64b631bc99853f5b81ef4d66fc1d1a5f83080c196ad1ad16"
+  },
+  "linux-oauth-bash-opus-interactive.json": {
+   "sha256": "146db10d9dccca31960ffd078f7ea1cf73e8c076047a4b308ddd7ff83789cf06"
+  },
+  "linux-oauth-bash-opus-print.json": {
+   "sha256": "3b9dcb0f8d4bd656ec8b390a188cd6b630fb917d4fb09a5760f8abc142a0c7a0"
+  },
+  "linux-oauth-bash-sonnet-interactive.json": {
+   "sha256": "a666a7d37851d7cd3dd98916082fba66c15c28413351b6f3b8ceb63d21b05037"
+  },
+  "linux-oauth-bash-sonnet-print.json": {
+   "sha256": "374c19f65088ee3ed66a224976192b030a38e88c380d41fee17004fdd0f2c74e"
+  },
+  "linux-oauth-zsh-haiku-interactive.json": {
+   "sha256": "18c707860116365c2851c47ed3c850cd599538ea1de8f0976fd5da7ecda4a1b6"
+  },
+  "linux-oauth-zsh-haiku-print.json": {
+   "sha256": "708e52c924e52996d2d5bd67293196bafd855d60dee9c63af18f63f8ffd4a164"
+  },
+  "linux-oauth-zsh-opus-interactive.json": {
+   "sha256": "f24c8485e9d8989d9f1b657d2c1074ca21f1e65bf9f5898e4ee95de9ea3a8b5b"
+  },
+  "linux-oauth-zsh-opus-print.json": {
+   "sha256": "8d5dfd4e10c4997765a55cf5127b3feb634301365eac03884461aaab7e7b0fdf"
+  },
+  "linux-oauth-zsh-sonnet-interactive.json": {
+   "sha256": "9c65bcd79fa0722e214ec8ea939384fafd8d5b4b335a815cf9c4564f5cf07256"
+  },
+  "linux-oauth-zsh-sonnet-print.json": {
+   "sha256": "343308ddc2d2a6477b63dc5d5ad71ab3ada4c634441be400a8a10ec53499fa93"
+  },
+  "win32-apikey-bash-haiku-interactive.json": {
+   "sha256": "a755a781024d45fd6e0d2656c47c503063656d234c659baf6f65338baec3c694"
+  },
+  "win32-apikey-bash-haiku-print.json": {
+   "sha256": "13e3fe59b6ae495cf0a997a6c4b1ab1f1f02a99d628f68f65d3de4f26a5371d7"
+  },
+  "win32-apikey-bash-opus-interactive.json": {
+   "sha256": "62194cbdc3bf5f9413f4d61aa4a8a1f96ee9d5eacb4b1604718a033c3c57c6b7"
+  },
+  "win32-apikey-bash-opus-print.json": {
+   "sha256": "7b53dfa9dd6eb2bcb3460ac7ac1313f4faa107dea0fe4e80e52293100d376a7c"
+  },
+  "win32-apikey-bash-sonnet-interactive.json": {
+   "sha256": "6c45a742033d4e95869fa5e934214872d0272e966d93dca6cd44a62bb5a32b7d"
+  },
+  "win32-apikey-bash-sonnet-print.json": {
+   "sha256": "68c9d95b36487e9ada90d49ed90a4da451372970c6fb64fac8e7d085e5025a95"
+  },
+  "win32-apikey-powershell-primary-haiku-interactive.json": {
+   "sha256": "2697f093c3a1622b21e7f104ca014fecb4dcde7384bb69517dce98eb3f0f40d1"
+  },
+  "win32-apikey-powershell-primary-haiku-print.json": {
+   "sha256": "d561f269963f55b135399c146376aa58ce139277f4db53e7c46bfe6c267aeab2"
+  },
+  "win32-apikey-powershell-primary-opus-interactive.json": {
+   "sha256": "a6d3833f0325847268d4f0d4c1a3a226eadc736f1473e82cad0dc86d12c9edfd"
+  },
+  "win32-apikey-powershell-primary-opus-print.json": {
+   "sha256": "e7aff6bc05846bbcaf6bd2d3e50b9ad45d34fa50f7dc1a2bdf31665dbe6891b5"
+  },
+  "win32-apikey-powershell-primary-sonnet-interactive.json": {
+   "sha256": "b34ade35488c46fee433df65ef5fa574c015864e28eca96b02899eb1c97ae06b"
+  },
+  "win32-apikey-powershell-primary-sonnet-print.json": {
+   "sha256": "2cab01ddf2804a97558e5a18366e43a153386b308abc03b545b2f296318a5795"
+  },
+  "win32-oauth-bash-haiku-interactive.json": {
+   "sha256": "cd659df6c66f826c9febb83d6947d3a71095455d8ab6c448e75779e3bcd30e45"
+  },
+  "win32-oauth-bash-haiku-print.json": {
+   "sha256": "db5ae15b810fce2a3f613d9552ffff6a85e53964ed93bf88c40c4458544f290b"
+  },
+  "win32-oauth-bash-opus-interactive.json": {
+   "sha256": "bb547005ae6b556f461099925c9a3c3b3c25000387ec115f2635117d6b4deb09"
+  },
+  "win32-oauth-bash-opus-print.json": {
+   "sha256": "afdc6fc9364f864f985550ec07a050b30d207e9a97b9a4f4d509d25e999f2677"
+  },
+  "win32-oauth-bash-sonnet-interactive.json": {
+   "sha256": "4301d8f879c0cc138ccea81e45bdef5470cf6648fb94504fbbdce54eee00113d"
+  },
+  "win32-oauth-bash-sonnet-print.json": {
+   "sha256": "ab31b46cb58b98f5c223f8aa8306d1982be132a2b6f8a48f12208bc4501a0153"
+  },
+  "win32-oauth-powershell-primary-haiku-interactive.json": {
+   "sha256": "e75182f81954eb1e067ff68da78d4ed93582f06b69f737e6687ac05ab0d21453"
+  },
+  "win32-oauth-powershell-primary-haiku-print.json": {
+   "sha256": "8e2ead6acf98d156d96c166508ee3cb88cedb87c9ef76501421e6a2a0072b5f0"
+  },
+  "win32-oauth-powershell-primary-opus-interactive.json": {
+   "sha256": "fcafd2f1f8fdebaffd943e10539ab8b5401f0d54ef422c7499236c1579ace53d"
+  },
+  "win32-oauth-powershell-primary-opus-print.json": {
+   "sha256": "9fe6dfe8e78e3c334d15a99820aaa8a2ef8ba7949d8b6bff07e1af3ac97e519f"
+  },
+  "win32-oauth-powershell-primary-sonnet-interactive.json": {
+   "sha256": "d03ae4582a049185b0a55b12c9e0c0e05cb57a0a1070c9eb54bb060d51d6e9d6"
+  },
+  "win32-oauth-powershell-primary-sonnet-print.json": {
+   "sha256": "e81a8b1f9c591c6806e8d1ae8c6241057979537086742dff167aac58068f637b"
+  }
+ },
+ "schema": 1
+}
